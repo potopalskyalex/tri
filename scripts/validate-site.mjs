@@ -40,8 +40,9 @@ assert(categories.length === categorySlugs.size, "data/categories.json has dupli
 for (const trident of tridents) {
   assert(Number.isInteger(trident.id), `Trident ${trident.slug} has a non-integer id.`);
   assert(trident.name, `Trident ${trident.slug} is missing a name.`);
-  assert(trident.icon, `Trident ${trident.slug} is missing an icon.`);
   assert(Array.isArray(trident.categories), `Trident ${trident.slug} categories must be an array.`);
+  assert(Array.isArray(trident.credits), `Trident ${trident.slug} credits must be an array.`);
+  assert(Array.isArray(trident.files), `Trident ${trident.slug} files must be an array.`);
 
   for (const category of trident.categories || []) {
     assert(categorySlugs.has(category), `Trident ${trident.slug} references unknown category ${category}.`);
@@ -49,12 +50,37 @@ for (const trident of tridents) {
 
   const detailPath = path.join(root, "tridents", `${trident.slug}.html`);
   assert(fs.existsSync(detailPath), `Missing detail page for ${trident.slug}.`);
+  if (fs.existsSync(detailPath)) {
+    const detailHtml = fs.readFileSync(detailPath, "utf8");
+    assert(!/<p class="eyebrow">Тризуб ·/.test(detailHtml),
+      `Detail page for ${trident.slug} still shows the internal trident slug.`);
+    assert(!/<div class="chips">/.test(detailHtml),
+      `Detail page for ${trident.slug} still shows category tags.`);
+  }
+  for (const file of trident.files || []) {
+    assert(typeof file.url === "string" && fs.existsSync(path.join(root, file.url)),
+      `Missing local asset for ${trident.slug}: ${file.url}`);
+    if (file.type === "svg" && typeof file.url === "string" && fs.existsSync(path.join(root, file.url))) {
+      const svg = fs.readFileSync(path.join(root, file.url), "utf8");
+      assert(!/(\b(?:fill|stroke)\s*=\s*["'])(?:black|#(?:000000|000)|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))/i.test(svg),
+        `SVG artwork for ${trident.slug} still uses black.`);
+    }
+  }
 }
 
 for (const category of categories) {
   assert(category.name, `Category ${category.slug} is missing a name.`);
-  assert(category.icon, `Category ${category.slug} is missing an icon.`);
+  assert(/[\u0400-\u04ff]/i.test(category.name), `Category ${category.slug} is not translated into Ukrainian.`);
   assert(fs.existsSync(path.join(root, "categories", `${category.slug}.html`)), `Missing category page for ${category.slug}.`);
+  const firstWork = tridents.find((trident) => trident.categories.includes(category.slug));
+  assert(firstWork, `Category ${category.slug} has no tridents.`);
+  const firstImage = firstWork?.files.find((file) => file.type === "svg") ??
+    firstWork?.files.find((file) => file.type === "preview");
+  if (firstImage) {
+    const categoryHtml = fs.readFileSync(path.join(root, "categories", `${category.slug}.html`), "utf8");
+    assert(categoryHtml.includes(`class="rail-trident-icon" src="../${firstImage.url}"`),
+      `Category ${category.slug} is missing its first trident as a sidebar icon.`);
+  }
 }
 
 const htmlFiles = walk(root, ".html");
@@ -64,6 +90,8 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   assert(/<main[\s>]/.test(html), `${relative(file)} is missing a <main> element.`);
   assert(/<h1[\s>]/.test(html), `${relative(file)} is missing an <h1> element.`);
+  assert(/<span class="rail-icon"[^>]*>\s*<svg class="lucide /.test(html),
+    `${relative(file)} is missing sidebar category icons.`);
 
   for (const match of html.matchAll(hrefPattern)) {
     const href = match[1];
