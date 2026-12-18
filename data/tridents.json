@@ -35,13 +35,13 @@
       }
     ],
     "tags": [
-      "goverment"
+      "charity"
     ],
     "status": "published",
     "createdAt": "2026-08-09T01:05:42.258Z",
     "publishedAt": "2026-08-09T01:05:52.723Z",
     "categories": [
-      "goverment"
+      "charity"
     ],
     "id": 1,
     "name": "Координаційний центр з розвитку сімейного виховання та догляду дітей"
@@ -78,13 +78,13 @@
       }
     ],
     "tags": [
-      "contemporary"
+      "state"
     ],
     "status": "published",
     "createdAt": "2026-11-29T16:04:35.718Z",
     "publishedAt": "2026-12-01T18:39:16.682Z",
     "categories": [
-      "contemporary"
+      "state"
     ],
     "id": 2,
     "name": "Державна судова адміністрація України"
@@ -227,48 +227,5 @@
     ],
     "id": 5,
     "name": "Емблема 4-ї бригади оперативного призначення «Рубіж»"
-  },
-  {
-    "uuid": "efb7ddb0-e18d-4a16-8151-26fd3da2d562",
-    "slug": "trident-08",
-    "translations": {
-      "uk": {
-        "title": "Фенікс",
-        "description": "Ілюстрація поєднує в собі зображення фенікса та тризуба."
-      },
-      "en": {
-        "title": "Phoenix",
-        "description": "The illustration combines an image of a phoenix and a trident."
-      }
-    },
-    "type": "trident",
-    "authorDisplay": "-",
-    "credits": [
-      {
-        "role": "Ілюстратор",
-        "displayName": "Agathap"
-      },
-      {
-        "role": "Інфоскаут",
-        "displayName": "Amriary"
-      }
-    ],
-    "files": [
-      {
-        "type": "svg",
-        "url": "assets/tridents/trident-08-svg-1.svg"
-      }
-    ],
-    "tags": [
-      "contemporary"
-    ],
-    "status": "published",
-    "createdAt": "2026-12-02T18:45:01.789Z",
-    "publishedAt": "2026-12-06T13:29:35.383Z",
-    "categories": [
-      "contemporary"
-    ],
-    "id": 6,
-    "name": "Фенікс"
   }
 ]
