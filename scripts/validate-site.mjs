@@ -33,9 +33,12 @@ const tridents = readJson("data/tridents.json");
 const categories = readJson("data/categories.json");
 const categorySlugs = new Set(categories.map((category) => category.slug));
 const tridentSlugs = new Set(tridents.map((trident) => trident.slug));
+const excludedCategorySlugs = new Set(["contemporary", "suchasni"]);
 
 assert(tridents.length === tridentSlugs.size, "data/tridents.json has duplicate slugs.");
 assert(categories.length === categorySlugs.size, "data/categories.json has duplicate slugs.");
+assert(!categories.some((category) => excludedCategorySlugs.has(category.slug)),
+  "The contemporary category must not be generated.");
 
 for (const trident of tridents) {
   assert(Number.isInteger(trident.id), `Trident ${trident.slug} has a non-integer id.`);
@@ -43,6 +46,8 @@ for (const trident of tridents) {
   assert(Array.isArray(trident.categories), `Trident ${trident.slug} categories must be an array.`);
   assert(Array.isArray(trident.credits), `Trident ${trident.slug} credits must be an array.`);
   assert(Array.isArray(trident.files), `Trident ${trident.slug} files must be an array.`);
+  assert(!(trident.tags || []).some((tag) => excludedCategorySlugs.has(String(tag).toLowerCase())),
+    `Trident ${trident.slug} still has the excluded contemporary tag.`);
 
   for (const category of trident.categories || []) {
     assert(categorySlugs.has(category), `Trident ${trident.slug} references unknown category ${category}.`);
@@ -90,6 +95,8 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   assert(/<main[\s>]/.test(html), `${relative(file)} is missing a <main> element.`);
   assert(/<h1[\s>]/.test(html), `${relative(file)} is missing an <h1> element.`);
+  assert(!html.includes("Сучасні") && !/categories\/(?:contemporary|suchasni)\.html/.test(html),
+    `${relative(file)} still references the excluded contemporary category.`);
   assert(/<span class="rail-icon"[^>]*>\s*<svg class="lucide /.test(html),
     `${relative(file)} is missing sidebar category icons.`);
 
