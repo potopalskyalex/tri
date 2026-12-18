@@ -1,0 +1,385 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const apiUrl = "https://api.bendband.net/api/v1/works?type=trident";
+const apiOrigin = new URL(apiUrl).origin;
+const maxFileSize = 10 * 1024 * 1024;
+const artworkColor = "#e8c468";
+const generatedAssets = new Set();
+const categoryNames = {
+  artistic: "Мистецькі",
+  mystetski: "Мистецькі",
+  contemporary: "Сучасні",
+  suchasni: "Сучасні",
+  goverment: "Державні",
+  government: "Державні",
+  history: "Історичні",
+  historical: "Історичні",
+  historic: "Історичні",
+  istorychni: "Історичні",
+  military: "Військові",
+  vijskovi: "Військові",
+  regional: "Регіональні",
+  rehionalni: "Регіональні",
+};
+const navIcons = {
+  home: `<svg class="lucide lucide-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>`,
+  all: `<svg class="lucide lucide-shapes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" /></svg>`,
+  goverment: `<svg class="lucide lucide-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7" /><path d="M4 10h16" /><path d="M5 10v9" /><path d="M9 10v9" /><path d="M15 10v9" /><path d="M19 10v9" /><path d="M3 22h18" /></svg>`,
+  government: `<svg class="lucide lucide-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7" /><path d="M4 10h16" /><path d="M5 10v9" /><path d="M9 10v9" /><path d="M15 10v9" /><path d="M19 10v9" /><path d="M3 22h18" /></svg>`,
+  contemporary: `<svg class="lucide lucide-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /></svg>`,
+  military: `<svg class="lucide lucide-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>`,
+  artistic: `<svg class="lucide lucide-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg>`,
+  tag: `<svg class="lucide lucide-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.59 11l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.59Z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg>`,
+};
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function toCategorySlug(value) {
+  const slug = value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  if (!slug) throw new Error(`Tag cannot be converted to a category slug: ${value}`);
+  return slug;
+}
+
+function getCategoryName(tag) {
+  const slug = toCategorySlug(tag);
+  return categoryNames[slug] ?? tag.trim();
+}
+
+function recolorBlackArtwork(svg) {
+  return svg
+    .replace(
+      /(\b(?:fill|stroke)\s*=\s*["'])(?:black|#(?:000000|000)|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))(["'])/gi,
+      `$1${artworkColor}$2`,
+    )
+    .replace(
+      /(\b(?:fill|stroke)\s*:\s*)(?:black|#(?:000000|000)|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))/gi,
+      `$1${artworkColor}`,
+    );
+}
+
+function validateWorks(payload) {
+  if (!payload || !Array.isArray(payload.works)) {
+    throw new Error("API response must contain a works array.");
+  }
+
+  const seenSlugs = new Set();
+  return payload.works
+    .filter((work) => work?.type === "trident" && work?.status === "published")
+    .map((work) => {
+      if (typeof work.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)) {
+        throw new Error("A published trident has an invalid slug.");
+      }
+      if (seenSlugs.has(work.slug)) throw new Error(`Duplicate API slug: ${work.slug}`);
+      seenSlugs.add(work.slug);
+      if (typeof work.translations?.uk?.title !== "string" || !work.translations.uk.title.trim()) {
+        throw new Error(`Published trident ${work.slug} is missing its Ukrainian title.`);
+      }
+      if (!Array.isArray(work.files) || !Array.isArray(work.tags) || !Array.isArray(work.credits) ||
+          work.tags.some((tag) => typeof tag !== "string" || !tag.trim()) ||
+          work.credits.some((credit) =>
+            !credit || typeof credit.role !== "string" || typeof credit.displayName !== "string")) {
+        throw new Error(`Published trident ${work.slug} has invalid files, tags, or credits.`);
+      }
+      return work;
+    });
+}
+
+function fileExtension(url, type) {
+  const extension = path.posix.extname(new URL(url).pathname).toLowerCase();
+  const allowed = type === "svg"
+    ? [".svg"]
+    : type === "preview"
+      ? [".png", ".jpg", ".jpeg", ".webp"]
+      : [];
+  if (!allowed.includes(extension)) {
+    throw new Error(`Unsupported ${type} file extension: ${extension || "(none)"}`);
+  }
+  return extension;
+}
+
+async function downloadFile(work, file, index) {
+  if (!file || !["svg", "preview"].includes(file.type) || typeof file.url !== "string") {
+    throw new Error(`Published trident ${work.slug} has an invalid file entry.`);
+  }
+  const remoteUrl = new URL(file.url);
+  if (remoteUrl.protocol !== "https:" || remoteUrl.origin !== apiOrigin ||
+      !remoteUrl.pathname.startsWith("/uploads/")) {
+    throw new Error(`Refusing file URL outside the public API uploads: ${file.url}`);
+  }
+
+  const extension = fileExtension(file.url, file.type);
+  const filename = `${work.slug}-${file.type}-${index + 1}${extension}`;
+  const relativePath = `assets/tridents/${filename}`;
+  const response = await fetch(remoteUrl, {
+    redirect: "error",
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`Failed to download ${file.url}: HTTP ${response.status}`);
+
+  const declaredSize = Number(response.headers.get("content-length"));
+  if (declaredSize > maxFileSize) throw new Error(`File exceeds 10 MiB: ${file.url}`);
+  let contents = Buffer.from(await response.arrayBuffer());
+  if (contents.length > maxFileSize) throw new Error(`File exceeds 10 MiB: ${file.url}`);
+  if (file.type === "svg") {
+    const svg = contents.toString("utf8");
+    if (!/^\s*(?:<\?xml[^>]*>\s*)?<svg[\s>]/i.test(svg)) {
+      throw new Error(`Downloaded SVG is not a valid SVG document: ${file.url}`);
+    }
+    contents = Buffer.from(recolorBlackArtwork(svg), "utf8");
+  }
+
+  await fs.mkdir(path.join(root, "assets", "tridents"), { recursive: true });
+  await fs.writeFile(path.join(root, relativePath), contents);
+  generatedAssets.add(filename);
+  return { type: file.type, url: relativePath };
+}
+
+function renderImage(work, base, className) {
+  const file = work.files.find((entry) => entry.type === "svg") ??
+    work.files.find((entry) => entry.type === "preview");
+  if (!file) return `<span class="${className} artwork-placeholder" aria-hidden="true">Т</span>`;
+  const src = `${base}${file.url}`;
+  return `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(work.translations.uk.title)}" loading="lazy">`;
+}
+
+function renderCard(work, base) {
+  return `
+        <a class="card" href="${base}tridents/${escapeHtml(work.slug)}.html">
+          <span class="card-roundel">${renderImage(work, base, "card-artwork")}</span>
+          <span class="card-name">${escapeHtml(work.translations.uk.title)}</span>
+        </a>`;
+}
+
+function renderSidebar({ base, active, categories }) {
+  const item = (key, href, label, icon) => `
+    <a class="rail-item${active === key ? " active" : ""}" href="${href}" data-tip="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
+      <span class="rail-icon" aria-hidden="true">${icon}</span>
+    </a>`;
+  const categoryIcon = (category) => {
+    if (!category.firstWork) throw new Error(`Category ${category.slug} has no trident artwork.`);
+    return renderImage(category.firstWork, base, "rail-trident-icon");
+  };
+  return `
+  <nav class="sidebar" aria-label="Каталог">
+    ${item("home", `${base}index.html`, "Домашня сторінка", navIcons.home)}
+    ${item("all", `${base}all.html`, "Усі тризуби", navIcons.all)}
+    <div class="rail-sep"></div>
+    ${categories.map((category) => item(
+      `category:${category.slug}`,
+      `${base}categories/${category.slug}.html`,
+      category.name,
+      categoryIcon(category),
+    )).join("")}
+  </nav>`;
+}
+
+function renderLayout({ title, base, active, categories, content }) {
+  return `<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="view-transition" content="same-origin">
+<title>${escapeHtml(title)} · Тризуби</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${base}css/style.css">
+</head>
+<body>
+${renderSidebar({ base, active, categories })}
+${content}
+<script src="${base}js/main.js" defer></script>
+</body>
+</html>
+`.replace(/[ \t]+$/gm, "");
+}
+
+function renderHome(works, categories) {
+  const firstWork = works[0];
+  const mark = firstWork
+    ? renderImage(firstWork, "", "home-artwork")
+    : '<span class="home-artwork artwork-placeholder" aria-hidden="true">Т</span>';
+  return renderLayout({
+    title: "Домашня",
+    base: "",
+    active: "home",
+    categories,
+    content: `<main class="main home-main">
+    <header class="hero home-hero">
+      <span class="home-mark">${mark}</span>
+      <p class="eyebrow">Домашня сторінка</p>
+      <h1 class="title">Тризуби</h1>
+      <p class="lede">Опублікований каталог робіт з API bendband.</p>
+      <a class="home-link" href="all.html">Переглянути ${works.length} тризубів →</a>
+    </header>
+  </main>`,
+  });
+}
+
+function renderListing({ title, description, works, categories, active, base, compact }) {
+  const cards = works.map((work) => renderCard(work, base)).join("\n");
+  return renderLayout({
+    title,
+    base,
+    active,
+    categories,
+    content: `<main class="main listing-main">
+    <header class="hero${compact ? " hero-compact" : ""}">
+      <p class="eyebrow">Каталог · ${works.length} шт.</p>
+      <h1 class="title">${escapeHtml(title)}</h1>
+      <p class="lede">${escapeHtml(description)}</p>
+    </header>
+    <section class="grid trident-icon-grid" aria-label="${escapeHtml(title)}">
+      ${cards || '<p class="lede">Поки що опублікованих тризубів немає.</p>'}
+    </section>
+  </main>`,
+  });
+}
+
+function renderDetail(work, index, works, categories) {
+  const previous = works[(index - 1 + works.length) % works.length];
+  const next = works[(index + 1) % works.length];
+  const credits = work.credits.map((credit) => `
+          <div class="role">
+            <span class="role-label">${escapeHtml(credit.role)}</span>
+            <span class="role-name">${escapeHtml(credit.displayName)}</span>
+          </div>`).join("");
+  const author = work.authorDisplay
+    ? `<div class="role"><span class="role-label">Автор роботи</span><span class="role-name">${escapeHtml(work.authorDisplay)}</span></div>`
+    : "";
+  const description = work.translations.uk.description?.trim()
+    ? `<p class="work-description">${escapeHtml(work.translations.uk.description)}</p>`
+    : "";
+
+  return renderLayout({
+    title: work.translations.uk.title,
+    base: "../",
+    active: "",
+    categories,
+    content: `<main class="main detail" data-prev="../tridents/${escapeHtml(previous.slug)}.html" data-next="../tridents/${escapeHtml(next.slug)}.html">
+    <a class="nav-arrow nav-prev" href="../tridents/${escapeHtml(previous.slug)}.html" aria-label="Попередній тризуб"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></a>
+    <a class="nav-arrow nav-next" href="../tridents/${escapeHtml(next.slug)}.html" aria-label="Наступний тризуб"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a>
+    <article class="detail-card">
+      <span class="detail-roundel">${renderImage(work, "../", "detail-artwork")}</span>
+      <h1 class="title">${escapeHtml(work.translations.uk.title)}</h1>
+      ${description}
+      <div class="roles">${author}${credits}</div>
+    </article>
+  </main>`,
+  });
+}
+
+async function writeText(relativePath, contents) {
+  const fullPath = path.join(root, relativePath);
+  await fs.mkdir(path.dirname(fullPath), { recursive: true });
+  await fs.writeFile(fullPath, contents, "utf8");
+}
+
+async function replaceGeneratedPages(directory, pages) {
+  const fullPath = path.join(root, directory);
+  await fs.mkdir(fullPath, { recursive: true });
+  for (const entry of await fs.readdir(fullPath, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".html") && !pages.has(entry.name)) {
+      await fs.unlink(path.join(fullPath, entry.name));
+    }
+  }
+  await Promise.all([...pages].map(([filename, contents]) =>
+    writeText(path.join(directory, filename), contents)));
+}
+
+async function main() {
+  const response = await fetch(apiUrl, { signal: AbortSignal.timeout(20_000) });
+  if (!response.ok) throw new Error(`API request failed: HTTP ${response.status}`);
+  const works = validateWorks(await response.json());
+
+  for (const work of works) {
+    const localFiles = [];
+    for (let index = 0; index < work.files.length; index += 1) {
+      localFiles.push(await downloadFile(work, work.files[index], index));
+    }
+    work.files = localFiles;
+  }
+
+  const categoryMap = new Map();
+  for (const work of works) {
+    work.categories = [...new Set(work.tags.map((tag) => {
+      if (typeof tag !== "string" || !tag.trim()) throw new Error(`Invalid tag in ${work.slug}.`);
+      const slug = toCategorySlug(tag);
+      if (!categoryMap.has(slug)) {
+        const name = getCategoryName(tag);
+        categoryMap.set(slug, { slug, name, desc: `Тризуби категорії «${name}»` });
+      }
+      return slug;
+    }))];
+    work.id = works.indexOf(work) + 1;
+    work.name = work.translations.uk.title;
+  }
+  const categories = [...categoryMap.values()];
+  for (const category of categories) {
+    category.firstWork = works.find((work) => work.categories.includes(category.slug));
+  }
+
+  const allPage = renderListing({
+    title: "Усі тризуби",
+    description: "Опубліковані роботи з каталогу bendband.",
+    works,
+    categories,
+    active: "all",
+    base: "",
+    compact: false,
+  });
+  const detailPages = new Map(works.map((work, index) => [
+    `${work.slug}.html`,
+    renderDetail(work, index, works, categories),
+  ]));
+  const categoryPages = new Map(categories.map((category) => {
+    const taggedWorks = works.filter((work) => work.categories.includes(category.slug));
+    return [`${category.slug}.html`, renderListing({
+      title: category.name,
+      description: category.desc,
+      works: taggedWorks,
+      categories,
+      active: `category:${category.slug}`,
+      base: "../",
+      compact: true,
+    })];
+  }));
+
+  await writeText("data/tridents.json", `${JSON.stringify(works, null, 2)}\n`);
+  const categoryData = categories.map(({ slug, name, desc }) => ({ slug, name, desc }));
+  await writeText("data/categories.json", `${JSON.stringify(categoryData, null, 2)}\n`);
+  await writeText("index.html", renderHome(works, categories));
+  await writeText("all.html", allPage);
+  await replaceGeneratedPages("tridents", detailPages);
+  await replaceGeneratedPages("categories", categoryPages);
+
+  const assetDirectory = path.join(root, "assets", "tridents");
+  await fs.mkdir(assetDirectory, { recursive: true });
+  for (const entry of await fs.readdir(assetDirectory, { withFileTypes: true })) {
+    if (entry.isFile() && !generatedAssets.has(entry.name)) {
+      await fs.unlink(path.join(assetDirectory, entry.name));
+    }
+  }
+  console.log(`Generated site from ${works.length} published tridents and ${categories.length} tags.`);
+}
+
+main().catch((error) => {
+  console.error(`Site generation failed: ${error.message}`);
+  process.exitCode = 1;
+});

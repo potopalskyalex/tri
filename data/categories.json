@@ -1,32 +1,22 @@
 [
   {
-    "slug": "istorychni",
-    "name": "Історичні",
-    "icon": "scroll-text",
-    "desc": "Давні форми тризуба"
+    "slug": "goverment",
+    "name": "Державні",
+    "desc": "Тризуби категорії «Державні»"
   },
   {
-    "slug": "vijskovi",
-    "name": "Військові",
-    "icon": "shield",
-    "desc": "Оборонна символіка"
-  },
-  {
-    "slug": "mystetski",
-    "name": "Мистецькі",
-    "icon": "palette",
-    "desc": "Художні інтерпретації"
-  },
-  {
-    "slug": "rehionalni",
-    "name": "Регіональні",
-    "icon": "map-pin",
-    "desc": "Місцеві варіації"
-  },
-  {
-    "slug": "suchasni",
+    "slug": "contemporary",
     "name": "Сучасні",
-    "icon": "sparkles",
-    "desc": "Нові прочитання"
+    "desc": "Тризуби категорії «Сучасні»"
+  },
+  {
+    "slug": "military",
+    "name": "Військові",
+    "desc": "Тризуби категорії «Військові»"
+  },
+  {
+    "slug": "artistic",
+    "name": "Мистецькі",
+    "desc": "Тризуби категорії «Мистецькі»"
   }
 ]

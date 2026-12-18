@@ -1,9 +1,14 @@
-name: Deploy to ukraine.com.ua
+name: Build and deploy trident catalog
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tri-static-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -15,22 +20,44 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate site
+      - name: Build catalog from the public API
+        run: npm run build
+
+      - name: Validate generated site
         run: npm test
 
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_HOST }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /
-          exclude: |
-            **/.git*
-            **/.git*/**
-            README.md
-            package.json
-            package-lock.json
-            scripts/**
-            .github/**
-            .vscode/**
+      - name: Stage static site files
+        run: |
+          mkdir -p "$RUNNER_TEMP/tri-site"
+          cp index.html all.html "$RUNNER_TEMP/tri-site/"
+          cp -R assets categories css data js tridents "$RUNNER_TEMP/tri-site/"
+
+      - name: Deploy via SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_SSH_KEY" || { echo "Missing DEPLOY_SSH_KEY secret"; exit 1; }
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/tri_deploy"
+          chmod 600 "$HOME/.ssh/tri_deploy"
+          ssh-keygen -y -f "$HOME/.ssh/tri_deploy" >/dev/null
+
+          ssh_options="-i $HOME/.ssh/tri_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/deploy_known_hosts"
+          remote="bendband@bendband.ftp.tools"
+          remote_path="/home/bendband/bendband.net/tri"
+          remote_dir="$remote:$remote_path"
+
+          ssh $ssh_options "$remote" "test -d '$remote_path'"
+          ssh $ssh_options "$remote" "mkdir -p '$remote_path/assets/tridents' '$remote_path/categories' '$remote_path/tridents' '$remote_path/css' '$remote_path/js' '$remote_path/data'"
+
+          rsync -az -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/index.html" "$remote_dir/"
+          rsync -az -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/all.html" "$remote_dir/"
+          rsync -az --delete -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/categories/" "$remote_dir/categories/"
+          rsync -az --delete -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/tridents/" "$remote_dir/tridents/"
+          rsync -az --delete -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/assets/tridents/" "$remote_dir/assets/tridents/"
+          rsync -az -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/css/" "$remote_dir/css/"
+          rsync -az -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/js/" "$remote_dir/js/"
+          rsync -az -e "ssh $ssh_options" "$RUNNER_TEMP/tri-site/data/" "$remote_dir/data/"
+          ssh $ssh_options "$remote" "chmod 644 '$remote_path/index.html' '$remote_path/all.html' && chmod -R u=rwX,go=rX '$remote_path/assets' '$remote_path/categories' '$remote_path/tridents' '$remote_path/css' '$remote_path/js' '$remote_path/data'"

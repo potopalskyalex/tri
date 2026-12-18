@@ -8,20 +8,46 @@ Static Ukrainian trident catalog. The public site is made of plain HTML, CSS, JS
 - `categories/` - generated category pages.
 - `tridents/` - generated detail pages for each trident.
 - `data/` - canonical catalog and category data.
+- `assets/tridents/` - locally stored artwork downloaded from the public API.
 - `css/` - shared visual styles.
 - `js/` - shared page behavior.
-- `scripts/` - local quality checks and future build tooling.
+- `scripts/` - API-to-static-site generator and local quality checks.
+
+## Regenerate from the API
+
+The generator reads published tridents from `https://api.bendband.net/api/v1/works?type=trident`,
+downloads their public SVG/preview files into `assets/tridents/`, and regenerates
+the JSON catalog, index, tag pages, and detail pages. It does not request or
+store user records; the API's public works endpoint supplies display names only.
+
+Run this before uploading the generated site to its static host:
+
+```bash
+npm run build
+```
+
+The generated pages and artwork can be copied to the static host. Re-run the
+build after a trident is published to refresh the site.
+
+## Deploy
+
+`.github/workflows/deploy.yml` runs only when manually dispatched. It rebuilds
+from the public API, validates the output, then syncs the static files to
+`tri.bendband.net` over SSH. The repository needs an Actions secret named
+`DEPLOY_SSH_KEY`; its public key must also be added to the Ukraine.com.ua account
+and bound to the hosting account. The SSH host key is pinned in
+`.github/deploy_known_hosts`.
+
+The deploy removes stale files only from the generated `categories/`,
+`tridents/`, and `assets/tridents/` directories. It does not mirror-delete the
+site root or touch unrelated host configuration files.
 
 ## Checks
 
-Run before deploying or editing generated pages:
+Run after generating or editing pages:
 
 ```bash
 npm test
 ```
 
 The validator checks local links, expected page counts, category references, and basic page structure.
-
-## Notes
-
-The current HTML pages are static output. For larger content changes, keep `data/tridents.json` and `data/categories.json` in sync with the generated pages. The next structural step would be a small build script that regenerates `index.html`, `categories/`, and `tridents/` from the JSON data.

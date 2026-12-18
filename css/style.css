@@ -97,6 +97,13 @@ button { font-family: inherit; }
   stroke: currentColor;
 }
 
+.rail-icon .rail-trident-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(201, 162, 39, 0.2));
+}
+
 .rail-home .rail-icon .lucide { width: 19px; height: 19px; }
 
 .rail-item:hover {
@@ -179,6 +186,36 @@ button { font-family: inherit; }
   filter: drop-shadow(0 24px 60px rgba(201, 162, 39, 0.22));
 }
 
+.home-link {
+  color: var(--gold-bright);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+}
+
+.home-link:hover { color: var(--ink); }
+
+.home-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 60px rgba(201, 162, 39, 0.22));
+}
+
+.artwork-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  font-size: inherit;
+}
+
+.rail-icon {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 19px;
+  line-height: 1;
+}
+
 .eyebrow {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12.5px;
@@ -254,10 +291,6 @@ button { font-family: inherit; }
   stroke-width: 1.75;
 }
 
-.hero-compact + .grid .card-name {
-  display: none;
-}
-
 .cat-roundel {
   width: 52px;
   height: 52px;
@@ -279,6 +312,7 @@ button { font-family: inherit; }
 }
 
 .card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -333,13 +367,13 @@ button { font-family: inherit; }
 }
 
 .trident-icon-grid {
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: clamp(28px, 4vw, 56px);
   align-items: center;
 }
 
 .trident-icon-grid .card {
-  min-height: 196px;
+  min-height: 244px;
   padding: 0;
   background: transparent;
   border: 0;
@@ -354,8 +388,8 @@ button { font-family: inherit; }
 }
 
 .trident-icon-grid .card-roundel {
-  width: clamp(116px, 14vw, 184px);
-  height: clamp(116px, 14vw, 184px);
+  width: clamp(144px, 16vw, 220px);
+  height: clamp(144px, 16vw, 220px);
   border: 0;
   border-radius: 0;
 }
@@ -372,8 +406,40 @@ button { font-family: inherit; }
   stroke-width: 1.75;
 }
 
+.trident-icon-grid .card-artwork {
+  width: clamp(120px, 16vw, 208px);
+  height: clamp(120px, 16vw, 208px);
+  object-fit: contain;
+  filter: drop-shadow(0 12px 30px rgba(201, 162, 39, 0.24));
+}
+
 .trident-icon-grid .card-name {
-  display: none;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 8px;
+  display: block;
+  max-width: min(280px, 80vw);
+  line-height: 1.5;
+  padding: 6px 10px;
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.trident-icon-grid .card:hover .card-name,
+.trident-icon-grid .card:focus-visible .card-name {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* ===== Detail page ===== */
@@ -420,6 +486,13 @@ button { font-family: inherit; }
   filter: drop-shadow(0 28px 70px rgba(201, 162, 39, 0.20));
 }
 
+.detail-artwork {
+  width: min(72vw, 72dvh, 620px);
+  height: min(72vw, 72dvh, 620px);
+  object-fit: contain;
+  filter: drop-shadow(0 28px 70px rgba(201, 162, 39, 0.26));
+}
+
 .detail .eyebrow {
   order: 2;
   margin: 0 0 8px;
@@ -432,8 +505,16 @@ button { font-family: inherit; }
   margin: 0 0 18px;
 }
 
+.work-description {
+  order: 4;
+  max-width: 760px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
 .chips {
-  order: 5;
+  order: 6;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -452,15 +533,17 @@ button { font-family: inherit; }
 .chip:hover { color: var(--gold-bright); }
 
 .roles {
-  order: 4;
+  order: 5;
   width: min(100%, 820px);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 32px;
 }
 
 .role {
-  min-width: 0;
+  flex: 0 1 175px;
+  min-width: 150px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -543,14 +626,24 @@ button { font-family: inherit; }
 
   .trident-icon-grid .card-roundel,
   .hero-compact + .grid .card-roundel {
-    width: clamp(96px, 34vw, 132px);
-    height: clamp(96px, 34vw, 132px);
+    width: clamp(104px, 34vw, 144px);
+    height: clamp(104px, 34vw, 144px);
   }
 
   .trident-icon-grid .card-roundel .lucide,
   .hero-compact + .grid .card-roundel .lucide {
     width: clamp(58px, 22vw, 84px);
     height: clamp(58px, 22vw, 84px);
+  }
+
+  .trident-icon-grid .card-artwork {
+    width: clamp(100px, 32vw, 140px);
+    height: clamp(100px, 32vw, 140px);
+  }
+
+  .trident-icon-grid .card,
+  .hero-compact + .grid .card {
+    min-height: 174px;
   }
 
   .home-hero {
