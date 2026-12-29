@@ -14,6 +14,8 @@
 
   // Keyboard navigation
   window.addEventListener("keydown", function (e) {
+    // Leave browser shortcuts such as Alt+Left (back) alone
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowLeft") go(prevUrl);
     if (e.key === "ArrowRight") go(nextUrl);
   });

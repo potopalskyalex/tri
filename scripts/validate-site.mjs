@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { recolorBlackArtwork } from "./svg-colors.mjs";
 
 const root = process.cwd();
 const errors = [];
@@ -8,17 +9,13 @@ function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
 }
 
-function walk(dir, ext, files = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (entry.name === ".git" || entry.name === "node_modules") continue;
-      walk(fullPath, ext, files);
-    } else if (entry.isFile() && entry.name.endsWith(ext)) {
-      files.push(fullPath);
-    }
-  }
-  return files;
+// Only the pages that are deployed: the site root plus the generated directories.
+function listPages() {
+  return ["", "categories", "tridents"].flatMap((directory) =>
+    fs.readdirSync(path.join(root, directory), { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
+      .filter((entry) => directory || ["index.html", "all.html"].includes(entry.name))
+      .map((entry) => path.join(root, directory, entry.name)));
 }
 
 function relative(filePath) {
@@ -32,6 +29,7 @@ function assert(condition, message) {
 const tridents = readJson("data/tridents.json");
 const categories = readJson("data/categories.json");
 const categorySlugs = new Set(categories.map((category) => category.slug));
+assert(tridents.length > 0, "The catalog has no tridents.");
 const tridentSlugs = new Set(tridents.map((trident) => trident.slug));
 const excludedCategorySlugs = new Set(["contemporary", "suchasni"]);
 
@@ -67,8 +65,7 @@ for (const trident of tridents) {
       `Missing local asset for ${trident.slug}: ${file.url}`);
     if (file.type === "svg" && typeof file.url === "string" && fs.existsSync(path.join(root, file.url))) {
       const svg = fs.readFileSync(path.join(root, file.url), "utf8");
-      assert(!/(\b(?:fill|stroke)\s*=\s*["'])(?:black|#(?:000000|000)|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))/i.test(svg),
-        `SVG artwork for ${trident.slug} still uses black.`);
+      assert(recolorBlackArtwork(svg) === svg, `SVG artwork for ${trident.slug} still uses black.`);
     }
   }
 }
@@ -83,12 +80,12 @@ for (const category of categories) {
     firstWork?.files.find((file) => file.type === "preview");
   if (firstImage) {
     const categoryHtml = fs.readFileSync(path.join(root, "categories", `${category.slug}.html`), "utf8");
-    assert(categoryHtml.includes(`class="rail-trident-icon" src="../${firstImage.url}"`),
+    assert(categoryHtml.includes(`class="rail-trident-icon" src="../${firstImage.url}?v=${firstImage.version}"`),
       `Category ${category.slug} is missing its first trident as a sidebar icon.`);
   }
 }
 
-const htmlFiles = walk(root, ".html");
+const htmlFiles = listPages();
 const hrefPattern = /href="([^"]+)"/g;
 
 for (const file of htmlFiles) {

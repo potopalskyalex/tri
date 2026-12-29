@@ -602,11 +602,20 @@ button { font-family: inherit; }
     height: 64px;
     flex-direction: row;
     justify-content: space-around;
+    gap: 2px;
     padding: 0 8px;
   }
   .rail-sep { display: none; }
   .rail-item[data-tip]::after { display: none; }
-  .rail-item { width: 42px; height: 42px; }
+  .rail-item { flex: 0 1 42px; min-width: 0; height: 42px; }
+  .rail-icon .rail-trident-icon { width: 100%; max-width: 32px; }
+  .rail-item.active::before {
+    left: 50%;
+    top: -8px;
+    width: 20px;
+    height: 3px;
+    transform: translateX(-50%);
+  }
 
   .main {
     margin-left: 0;
@@ -669,6 +678,31 @@ button { font-family: inherit; }
   .nav-arrow { width: 44px; height: 44px; top: auto; bottom: 90px; transform: none; }
   .nav-arrow.nav-prev { left: 16px; }
   .nav-arrow.nav-next { right: 16px; }
+}
+
+/* ===== Names without hover (touch and small screens) ===== */
+@media (hover: none), (max-width: 720px) {
+  .trident-icon-grid,
+  .hero-compact + .grid { align-items: start; }
+
+  .trident-icon-grid .card,
+  .hero-compact + .grid .card { justify-content: flex-start; }
+
+  .trident-icon-grid .card-name,
+  .trident-icon-grid .card:hover .card-name,
+  .trident-icon-grid .card:focus-visible .card-name {
+    position: static;
+    max-width: 100%;
+    padding: 0;
+    color: var(--muted);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ===== Reduced motion ===== */

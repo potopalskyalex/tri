@@ -1,13 +1,15 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { recolorBlackArtwork } from "./svg-colors.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const apiUrl = "https://api.bendband.net/api/v1/works?type=trident";
 const apiOrigin = new URL(apiUrl).origin;
 const maxFileSize = 10 * 1024 * 1024;
-const artworkColor = "#e8c468";
 const generatedAssets = new Set();
+const staticVersions = { css: "", js: "" };
 const excludedCategorySlugs = new Set(["contemporary", "suchasni"]);
 const categoryNames = {
   artistic: "Мистецькі",
@@ -19,6 +21,8 @@ const categoryNames = {
   historical: "Історичні",
   historic: "Історичні",
   istorychni: "Історичні",
+  international: "Міжнародні",
+  mizhnarodni: "Міжнародні",
   military: "Військові",
   vijskovi: "Військові",
   regional: "Регіональні",
@@ -60,16 +64,24 @@ function getCategoryName(tag) {
   return categoryNames[slug] ?? tag.trim();
 }
 
-function recolorBlackArtwork(svg) {
-  return svg
-    .replace(
-      /(\b(?:fill|stroke)\s*=\s*["'])(?:black|#(?:000000|000)|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))(["'])/gi,
-      `$1${artworkColor}$2`,
-    )
-    .replace(
-      /(\b(?:fill|stroke)\s*:\s*)(?:black|#(?:000000|000)|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))/gi,
-      `$1${artworkColor}`,
-    );
+// Short content hash for ?v= links, so browsers refetch a file only when it changes.
+function contentVersion(contents) {
+  return createHash("sha256").update(contents).digest("hex").slice(0, 8);
+}
+
+async function staticFileVersion(relativePath) {
+  const text = await fs.readFile(path.join(root, relativePath), "utf8");
+  return contentVersion(text.replaceAll("\r\n", "\n"));
+}
+
+function hasName(value) {
+  return /[\p{L}\p{N}]/u.test(value ?? "");
+}
+
+const pluralRules = new Intl.PluralRules("uk");
+function tridentCount(count) {
+  const forms = { one: "тризуб", few: "тризуби" };
+  return `${count} ${forms[pluralRules.select(count)] ?? "тризубів"}`;
 }
 
 function validateWorks(payload) {
@@ -137,7 +149,7 @@ async function downloadFile(work, file, index) {
   if (contents.length > maxFileSize) throw new Error(`File exceeds 10 MiB: ${file.url}`);
   if (file.type === "svg") {
     const svg = contents.toString("utf8");
-    if (!/^\s*(?:<\?xml[^>]*>\s*)?<svg[\s>]/i.test(svg)) {
+    if (!/^\uFEFF?\s*(?:(?:<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<!DOCTYPE[^>[]*(?:\[[\s\S]*?\])?\s*>)\s*)*<svg[\s>]/i.test(svg)) {
       throw new Error(`Downloaded SVG is not a valid SVG document: ${file.url}`);
     }
     contents = Buffer.from(recolorBlackArtwork(svg), "utf8");
@@ -146,14 +158,14 @@ async function downloadFile(work, file, index) {
   await fs.mkdir(path.join(root, "assets", "tridents"), { recursive: true });
   await fs.writeFile(path.join(root, relativePath), contents);
   generatedAssets.add(filename);
-  return { type: file.type, url: relativePath };
+  return { type: file.type, url: relativePath, version: contentVersion(contents) };
 }
 
 function renderImage(work, base, className) {
   const file = work.files.find((entry) => entry.type === "svg") ??
     work.files.find((entry) => entry.type === "preview");
   if (!file) return `<span class="${className} artwork-placeholder" aria-hidden="true">Т</span>`;
-  const src = `${base}${file.url}`;
+  const src = `${base}${file.url}?v=${file.version}`;
   return `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(work.translations.uk.title)}" loading="lazy">`;
 }
 
@@ -199,12 +211,12 @@ function renderLayout({ title, base, active, categories, content }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${base}css/style.css">
+<link rel="stylesheet" href="${base}css/style.css?v=${staticVersions.css}">
 </head>
 <body>
 ${renderSidebar({ base, active, categories })}
 ${content}
-<script src="${base}js/main.js" defer></script>
+<script src="${base}js/main.js?v=${staticVersions.js}" defer></script>
 </body>
 </html>
 `.replace(/[ \t]+$/gm, "");
@@ -226,7 +238,7 @@ function renderHome(works, categories) {
       <p class="eyebrow">Домашня сторінка</p>
       <h1 class="title">Тризуби</h1>
       <p class="lede">Опублікований каталог робіт з API bendband.</p>
-      <a class="home-link" href="all.html">Переглянути ${works.length} тризубів →</a>
+      <a class="home-link" href="all.html">Переглянути ${tridentCount(works.length)} →</a>
     </header>
   </main>`,
   });
@@ -255,12 +267,12 @@ function renderListing({ title, description, works, categories, active, base, co
 function renderDetail(work, index, works, categories) {
   const previous = works[(index - 1 + works.length) % works.length];
   const next = works[(index + 1) % works.length];
-  const credits = work.credits.map((credit) => `
+  const credits = work.credits.filter((credit) => hasName(credit.displayName)).map((credit) => `
           <div class="role">
             <span class="role-label">${escapeHtml(credit.role)}</span>
             <span class="role-name">${escapeHtml(credit.displayName)}</span>
           </div>`).join("");
-  const author = work.authorDisplay
+  const author = hasName(work.authorDisplay)
     ? `<div class="role"><span class="role-label">Автор роботи</span><span class="role-name">${escapeHtml(work.authorDisplay)}</span></div>`
     : "";
   const description = work.translations.uk.description?.trim()
@@ -307,6 +319,10 @@ async function main() {
   const response = await fetch(apiUrl, { signal: AbortSignal.timeout(20_000) });
   if (!response.ok) throw new Error(`API request failed: HTTP ${response.status}`);
   const works = validateWorks(await response.json());
+  // The deploy deletes pages that were not generated, so an empty answer would wipe the site.
+  if (works.length === 0) throw new Error("API returned no published tridents; keeping the current site.");
+  staticVersions.css = await staticFileVersion("css/style.css");
+  staticVersions.js = await staticFileVersion("js/main.js");
 
   for (const work of works) {
     const localFiles = [];

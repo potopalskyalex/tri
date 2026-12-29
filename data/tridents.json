@@ -31,7 +31,8 @@
     "files": [
       {
         "type": "svg",
-        "url": "assets/tridents/trident-02-svg-1.svg"
+        "url": "assets/tridents/trident-02-svg-1.svg",
+        "version": "1e88c732"
       }
     ],
     "tags": [
@@ -74,7 +75,8 @@
     "files": [
       {
         "type": "svg",
-        "url": "assets/tridents/trident-04-svg-1.svg"
+        "url": "assets/tridents/trident-04-svg-1.svg",
+        "version": "a2e62106"
       }
     ],
     "tags": [
@@ -117,11 +119,13 @@
     "files": [
       {
         "type": "svg",
-        "url": "assets/tridents/trident-05-svg-1.svg"
+        "url": "assets/tridents/trident-05-svg-1.svg",
+        "version": "78070efb"
       },
       {
         "type": "svg",
-        "url": "assets/tridents/trident-05-svg-2.svg"
+        "url": "assets/tridents/trident-05-svg-2.svg",
+        "version": "78070efb"
       }
     ],
     "tags": [
@@ -164,7 +168,8 @@
     "files": [
       {
         "type": "svg",
-        "url": "assets/tridents/trident-06-svg-1.svg"
+        "url": "assets/tridents/trident-06-svg-1.svg",
+        "version": "48dad63e"
       }
     ],
     "tags": [
@@ -207,7 +212,8 @@
     "files": [
       {
         "type": "svg",
-        "url": "assets/tridents/trident-07-svg-1.svg"
+        "url": "assets/tridents/trident-07-svg-1.svg",
+        "version": "83fef8b4"
       }
     ],
     "tags": [
@@ -221,5 +227,409 @@
     ],
     "id": 5,
     "name": "Емблема 4-ї бригади оперативного призначення «Рубіж»"
+  },
+  {
+    "uuid": "efb7ddb0-e18d-4a16-8151-26fd3da2d562",
+    "slug": "trident-08",
+    "translations": {
+      "uk": {
+        "title": "Логотип Центру допомоги ветеранам АТО «Фенікс»",
+        "description": "Логотип Центру допомоги ветеранам АТО «Фенікс», діяльність якого зосереджена на наданні підтримки, реабілітації та інклюзивних послуг ветеранам і членам їхніх сімей."
+      },
+      "en": {
+        "title": "Logo of the \"Phoenix\" ATO Veterans Assistance Center",
+        "description": "Logo of the \"Phoenix\" ATO Veterans Assistance Center, which focuses on providing support, rehabilitation, and inclusive services to veterans and their family members."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-08-svg-1.svg",
+        "version": "d0c0b1a1"
+      }
+    ],
+    "tags": [
+      "charity"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-02T18:45:01.789Z",
+    "publishedAt": "2026-12-29T02:45:53.036Z",
+    "categories": [
+      "charity"
+    ],
+    "id": 6,
+    "name": "Логотип Центру допомоги ветеранам АТО «Фенікс»"
+  },
+  {
+    "uuid": "2d474755-4da5-47e4-9304-6e2c1c5f1c03",
+    "slug": "trident-09",
+    "translations": {
+      "uk": {
+        "title": "Логотип українсько-данського проєкту “Voices of Defenders”",
+        "description": "“Voices of Defenders” – це тривалий українсько-данський проєкт, покликаний підтримувати творців суспільних змін в Україні: молодих захисників та військових волонтерів."
+      },
+      "en": {
+        "title": "Logo of the Ukrainian-Danish project “Voices of Defenders”",
+        "description": "“Voices of Defenders” is an ongoing Ukrainian-Danish project designed to support agents of social change in Ukraine: young defenders and military volunteers."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-09-svg-1.svg",
+        "version": "45a33027"
+      }
+    ],
+    "tags": [
+      "military",
+      "artistic",
+      "charity"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-19T20:46:42.466Z",
+    "publishedAt": "2026-12-29T02:45:58.239Z",
+    "categories": [
+      "military",
+      "artistic",
+      "charity"
+    ],
+    "id": 7,
+    "name": "Логотип українсько-данського проєкту “Voices of Defenders”"
+  },
+  {
+    "uuid": "f073ad90-fb42-472d-882d-e35bf4fc103c",
+    "slug": "trident-10",
+    "translations": {
+      "uk": {
+        "title": "Беретний знак Військово-Морських Сил ЗСУ",
+        "description": "Беретний знак Військово-Морських Сил ЗСУ поєднує в собі стилізований тризуб і якірний елемент."
+      },
+      "en": {
+        "title": "Beret Badge of the Naval Forces of the Armed Forces of Ukraine",
+        "description": "The beret badge of the Naval Forces of the Armed Forces of Ukraine combines a stylized trident and an anchor element."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-10-svg-1.svg",
+        "version": "6f288e8c"
+      }
+    ],
+    "tags": [
+      "military",
+      "state"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-19T21:01:18.278Z",
+    "publishedAt": "2026-12-29T02:46:00.525Z",
+    "categories": [
+      "military",
+      "state"
+    ],
+    "id": 8,
+    "name": "Беретний знак Військово-Морських Сил ЗСУ"
+  },
+  {
+    "uuid": "dafc5ab5-1547-428d-8650-63225d8840ea",
+    "slug": "trident-11",
+    "translations": {
+      "uk": {
+        "title": "Логотип БО Благодійний фонд «Згуртовані»",
+        "description": "Франківські IT-спеціалісти спільно з харківськими волонтерами долучилися до збору пожертв на підтримку України та організували свій благодійний фонд для допомоги батальйонам ЗСУ."
+      },
+      "en": {
+        "title": "Logo of the Charitable Organization \"Zhurtovani\" Charitable Foundation",
+        "description": "IT specialists from Ivano-Frankivsk, together with volunteers from Kharkiv, joined efforts to raise funds in support of Ukraine and established their own charitable foundation to assist battalions of the Armed Forces of Ukraine."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-11-svg-1.svg",
+        "version": "10e2535e"
+      }
+    ],
+    "tags": [
+      "regional",
+      "charity"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-19T21:20:19.638Z",
+    "publishedAt": "2026-12-29T02:46:01.932Z",
+    "categories": [
+      "regional",
+      "charity"
+    ],
+    "id": 9,
+    "name": "Логотип БО Благодійний фонд «Згуртовані»"
+  },
+  {
+    "uuid": "4ad9a70a-4424-4a02-a21d-c05e82b5f924",
+    "slug": "trident-12",
+    "translations": {
+      "uk": {
+        "title": "Перший добровольчий мобільний шпиталь",
+        "description": "ПДМШ ім. Миколи Пирогова є найбільшим неурядовим проєктом із залучення цивільних медиків до надання медичної допомоги в районах бойових дій на території України."
+      },
+      "en": {
+        "title": "First Volunteer Mobile Hospital",
+        "description": "The Mykola Pyrogov First Volunteer Mobile Hospital (PDMSH) is the largest non-governmental project involving civilian medics in the provision of medical care in combat zones within Ukraine."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-12-svg-1.svg",
+        "version": "11c25fec"
+      }
+    ],
+    "tags": [
+      "military"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-19T21:24:17.195Z",
+    "publishedAt": "2026-12-29T02:46:04.748Z",
+    "categories": [
+      "military"
+    ],
+    "id": 10,
+    "name": "Перший добровольчий мобільний шпиталь"
+  },
+  {
+    "uuid": "d1c31eda-08ca-4e71-a9db-43c67f7c8212",
+    "slug": "trident-13",
+    "translations": {
+      "uk": {
+        "title": "Логотип ГО \"ФЕНІКС.ЮА\"",
+        "description": "\"ФЕНІКС.ЮА\" — це громадська організація, яка допомогає ветеранам та їх родинам."
+      },
+      "en": {
+        "title": "Logo of the NGO \"PHOENIX.UA\"",
+        "description": "\"PHOENIX.UA\" is a non-governmental organization that helps veterans and their families."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-13-svg-1.svg",
+        "version": "35aea4b2"
+      }
+    ],
+    "tags": [
+      "charity"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-20T20:31:19.615Z",
+    "publishedAt": "2026-12-29T02:46:06.496Z",
+    "categories": [
+      "charity"
+    ],
+    "id": 11,
+    "name": "Логотип ГО \"ФЕНІКС.ЮА\""
+  },
+  {
+    "uuid": "7bb5dec4-8560-48fe-946a-a4523aad2904",
+    "slug": "trident-14",
+    "translations": {
+      "uk": {
+        "title": "Лого ДКАУ (Державне космічне агентство України)",
+        "description": "Державне космічне агентство України (ДКАУ) — спеціально уповноважений центральний орган виконавчої влади України, який забезпечує реалізацію державної політики в галузі космічної діяльності та несе відповідальність за стан розвитку галузі."
+      },
+      "en": {
+        "title": "State Space Agency of Ukraine insigna.",
+        "description": "The State Space Agency of Ukraine (SSAU) is a specially authorized central executive body of Ukraine that ensures the implementation of state policy in the field of space activities and bears responsibility for the state of development of the sector."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-14-svg-1.svg",
+        "version": "b82e75d6"
+      }
+    ],
+    "tags": [
+      "state"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-20T20:34:02.818Z",
+    "publishedAt": "2026-12-29T02:46:08.633Z",
+    "categories": [
+      "state"
+    ],
+    "id": 12,
+    "name": "Лого ДКАУ (Державне космічне агентство України)"
+  },
+  {
+    "uuid": "f24fc693-a34a-47bb-bb30-cd7ab49c7d91",
+    "slug": "trident-15",
+    "translations": {
+      "uk": {
+        "title": "Логотип Світового Конґресу Українців",
+        "description": "Світовий Конґрес Українців (СКУ) — міжнародна координаційна надбудова української діаспори, заснована 1967 року. Він об’єднує українські громадські організації у 85 країнах, з організаціями-членами у 52 з них, і представляє десятки мільйонів українців у світі, обстоюючи вільну, демократичну та європейську Україну."
+      },
+      "en": {
+        "title": "Logo of the Ukrainian World Congress",
+        "description": "The Ukrainian World Congress (UWC) is an international coordinating umbrella organization for the Ukrainian diaspora, founded in 1967. It unites Ukrainian community organizations across 85 countries—with member organizations in 52 of them—and represents tens of millions of Ukrainians worldwide, advocating for a free, democratic, and European Ukraine."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-15-svg-1.svg",
+        "version": "93e2b895"
+      }
+    ],
+    "tags": [
+      "mizhnarodni"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-20T20:36:54.686Z",
+    "publishedAt": "2026-12-29T02:46:13.206Z",
+    "categories": [
+      "mizhnarodni"
+    ],
+    "id": 13,
+    "name": "Логотип Світового Конґресу Українців"
+  },
+  {
+    "uuid": "b2e8c6ca-9cff-4cd2-9115-a69808732de2",
+    "slug": "trident-16",
+    "translations": {
+      "uk": {
+        "title": "Логотип Українського студентcького клубу Оттавського університету",
+        "description": "Український студентcький клуб Оттавського університету (OUSC) проводить українські культурні, соціальні та громадські заходи для всієї спільноти."
+      },
+      "en": {
+        "title": "Logo of the Ukrainian Student Club at the University of Ottawa",
+        "description": "The University of Ottawa Ukrainian Students' Club (OUSC) hosts Ukrainian cultural, social and activism events for the whole community."
+      }
+    },
+    "type": "trident",
+    "authorDisplay": "-",
+    "credits": [
+      {
+        "role": "Ілюстратор",
+        "displayName": "Agathap"
+      },
+      {
+        "role": "Інфоскаут",
+        "displayName": "Amriary"
+      }
+    ],
+    "files": [
+      {
+        "type": "svg",
+        "url": "assets/tridents/trident-16-svg-1.svg",
+        "version": "65d0556e"
+      }
+    ],
+    "tags": [
+      "regional"
+    ],
+    "status": "published",
+    "createdAt": "2026-12-20T20:39:58.115Z",
+    "publishedAt": "2026-12-29T02:46:14.768Z",
+    "categories": [
+      "regional"
+    ],
+    "id": 14,
+    "name": "Логотип Українського студентcького клубу Оттавського університету"
   }
 ]
