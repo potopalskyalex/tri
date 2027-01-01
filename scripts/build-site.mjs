@@ -268,8 +268,8 @@ function renderListing({ title, description, works, categories, active, base, co
     content: `<main class="main listing-main">
     <header class="hero${compact ? " hero-compact" : ""}">
       <p class="eyebrow">Каталог · ${works.length} шт.</p>
-      <h1 class="title">${escapeHtml(title)}</h1>
-      <p class="lede">${escapeHtml(description)}</p>
+      <h1 class="title">${escapeHtml(title)}</h1>${description ? `
+      <p class="lede">${escapeHtml(description)}</p>` : ""}
     </header>
     <section class="grid trident-icon-grid" aria-label="${escapeHtml(title)}">
       ${cards || '<p class="lede">Поки що опублікованих тризубів немає.</p>'}
@@ -386,7 +386,6 @@ async function main() {
     const taggedWorks = works.filter((work) => work.categories.includes(category.slug));
     return [`${category.slug}.html`, renderListing({
       title: category.name,
-      description: category.desc,
       works: taggedWorks,
       categories,
       active: `category:${category.slug}`,
