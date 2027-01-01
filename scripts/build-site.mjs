@@ -33,6 +33,8 @@ const logo = `<svg viewBox="0 0 1410 345" aria-hidden="true"><path fill-rule="ev
 const icons = {
   sun: `<svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></svg>`,
   moon: `<svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg>`,
+  home: `<svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>`,
+  all: `<svg viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" /></svg>`,
   previous: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>`,
   next: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>`,
 };
@@ -200,20 +202,27 @@ function renderHeader(base) {
 </header>`;
 }
 
-function renderCategories({ base, active, categories, total }) {
-  const item = (key, href, name, count) => `
-    <a href="${href}"${active === key ? ' aria-current="page"' : ""}>${escapeHtml(name)} <b>${count}</b></a>`;
-  return `<nav class="cats" aria-label="Категорії">${item("all", `${base}all.html`, "Усі", total)}${
+// The first trident of each category is its icon.
+function renderSidebar({ base, active, categories, total }) {
+  const item = (key, href, name, icon, count = "") => `
+    <a class="side__item" href="${href}"${active === key ? ' aria-current="page"' : ""} aria-label="${escapeHtml(name)}${count && `, ${count}`}">
+      <span class="side__icon" aria-hidden="true">${icon}</span><span class="side__name">${escapeHtml(name)}</span><b>${count}</b>
+    </a>`;
+  return `<nav class="side" aria-label="Каталог">${
+    item("home", `${base}index.html`, "Домашня", icons.home)}${
+    item("all", `${base}all.html`, "Усі тризуби", icons.all, total)}
+    <hr>${
     categories.map((category) => item(
       `category:${category.slug}`,
       `${base}categories/${category.slug}.html`,
       category.name,
+      renderArtwork(category.firstWork, base, { decorative: true }),
       category.count,
     )).join("")}
   </nav>`;
 }
 
-function renderLayout({ title, base, content }) {
+function renderLayout({ title, base, active = "", categories, total, content }) {
   return `<!doctype html>
 <html lang="uk" data-theme="light">
 <head>
@@ -229,20 +238,26 @@ function renderLayout({ title, base, content }) {
 <body>
 <a class="skip" href="#content">До основного вмісту</a>
 ${renderHeader(base)}
+<div class="layout">
+  ${renderSidebar({ base, active, categories, total })}
 ${content}
+</div>
 <script src="${base}js/main.js?v=${staticVersions.js}" defer></script>
 </body>
 </html>
 `.replace(/[ \t]+$/gm, "");
 }
 
-function renderHome(works) {
+function renderHome(works, categories) {
   const mark = works[0]
     ? renderArtwork(works[0], "")
     : '<span class="artwork artwork--empty" aria-hidden="true">Т</span>';
   return renderLayout({
     title: "Домашня",
     base: "",
+    active: "home",
+    categories,
+    total: works.length,
     content: `<main class="home" id="content">
   <div class="home__text">
     <h1>Тризуби</h1>
@@ -259,16 +274,18 @@ function renderListing({ title, description, works, categories, total, active, b
   return renderLayout({
     title,
     base,
+    active,
+    categories,
+    total,
     content: `<main class="listing" id="content">
   <div class="top"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div>
-  ${renderCategories({ base, active, categories, total })}
   <ul class="grid">${cards}
   </ul>
 </main>`,
   });
 }
 
-function renderDetail(work, index, works) {
+function renderDetail(work, index, works, categories) {
   const previous = works[(index - 1 + works.length) % works.length];
   const next = works[(index + 1) % works.length];
   const credit = (role, name) => `
@@ -288,10 +305,11 @@ function renderDetail(work, index, works) {
   return renderLayout({
     title: work.translations.uk.title,
     base: "../",
+    categories,
+    total: works.length,
     content: `<main class="detail" id="content" data-prev="${previousUrl}" data-next="${nextUrl}">
   <div class="panel">${renderArtwork(work, "../")}</div>
   <article class="detail__text">
-    <p><a class="link" href="../all.html">Усі тризуби</a></p>
     <h1>${escapeHtml(work.translations.uk.title)}</h1>${description}
     ${credits ? `<dl class="credits">${credits}
     </dl>` : ""}
@@ -359,7 +377,9 @@ async function main() {
   }
   const categories = [...categoryMap.values()];
   for (const category of categories) {
-    category.count = works.filter((work) => work.categories.includes(category.slug)).length;
+    const categoryWorks = works.filter((work) => work.categories.includes(category.slug));
+    category.firstWork = categoryWorks[0];
+    category.count = categoryWorks.length;
   }
 
   const allPage = renderListing({
@@ -373,7 +393,7 @@ async function main() {
   });
   const detailPages = new Map(works.map((work, index) => [
     `${work.slug}.html`,
-    renderDetail(work, index, works),
+    renderDetail(work, index, works, categories),
   ]));
   const categoryPages = new Map(categories.map((category) => {
     const taggedWorks = works.filter((work) => work.categories.includes(category.slug));
@@ -391,7 +411,7 @@ async function main() {
   await writeText("data/tridents.json", `${JSON.stringify(works, null, 2)}\n`);
   const categoryData = categories.map(({ slug, name, desc }) => ({ slug, name, desc }));
   await writeText("data/categories.json", `${JSON.stringify(categoryData, null, 2)}\n`);
-  await writeText("index.html", renderHome(works));
+  await writeText("index.html", renderHome(works, categories));
   await writeText("all.html", allPage);
   await replaceGeneratedPages("tridents", detailPages);
   await replaceGeneratedPages("categories", categoryPages);

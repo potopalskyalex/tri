@@ -20,6 +20,9 @@ theme (default) and a dark theme. All colours are variables at the top of
 `css/style.css`. `js/theme.js` keeps the visitor's choice in the `bb-theme` cookie
 for `.bendband.net`, so other bendband sites can read it.
 
+The sidebar lists the categories; the first trident of each category is its icon.
+On narrower screens it shows icons only, and on phones it moves to the bottom.
+
 One-colour SVG artwork is drawn as a CSS mask and follows the theme. Artwork with
 several colours is shown as a normal image, with near-black parts recoloured.
 

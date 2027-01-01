@@ -75,7 +75,10 @@ for (const category of categories) {
   assert(/[\u0400-\u04ff]/i.test(category.name), `Category ${category.slug} is not translated into Ukrainian.`);
   assert(fs.existsSync(path.join(root, "categories", `${category.slug}.html`)), `Missing category page for ${category.slug}.`);
   const categoryPath = path.join(root, "categories", `${category.slug}.html`);
-  const count = tridents.filter((trident) => trident.categories.includes(category.slug)).length;
+  const works = tridents.filter((trident) => trident.categories.includes(category.slug));
+  const count = works.length;
+  const firstImage = works[0]?.files.find((file) => file.type === "svg") ??
+    works[0]?.files.find((file) => file.type === "preview");
   assert(count > 0, `Category ${category.slug} has no tridents.`);
   if (fs.existsSync(categoryPath)) {
     const categoryHtml = fs.readFileSync(categoryPath, "utf8");
@@ -83,12 +86,11 @@ for (const category of categories) {
       `Category ${category.slug} does not show exactly its ${count} tridents.`);
     assert(categoryHtml.includes(`categories/${category.slug}.html" aria-current="page"`),
       `Category ${category.slug} is not marked as the current category.`);
+    const item = categoryHtml.split('class="side__item"')
+      .find((part) => part.includes(`categories/${category.slug}.html"`));
+    assert(!firstImage || item?.includes(`${firstImage.url}?v=${firstImage.version}`),
+      `Category ${category.slug} is missing its first trident as a sidebar icon.`);
   }
-}
-
-const allHtml = fs.readFileSync(path.join(root, "all.html"), "utf8");
-for (const category of categories) {
-  assert(allHtml.includes(`href="categories/${category.slug}.html"`), `all.html has no link to category ${category.slug}.`);
 }
 
 const htmlFiles = listPages();
@@ -102,6 +104,10 @@ for (const file of htmlFiles) {
     `${relative(file)} still references the excluded contemporary category.`);
   assert(/<html[^>]* data-theme="light"/.test(html) && /js\/theme\.js/.test(html) && /class="theme"/.test(html),
     `${relative(file)} is missing the theme switch.`);
+  for (const category of categories) {
+    assert(html.includes(`categories/${category.slug}.html"`),
+      `${relative(file)} has no sidebar link to category ${category.slug}.`);
+  }
 
   for (const match of html.matchAll(hrefPattern)) {
     const href = match[1];
