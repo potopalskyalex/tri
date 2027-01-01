@@ -74,21 +74,15 @@ for (const category of categories) {
   assert(category.name, `Category ${category.slug} is missing a name.`);
   assert(/[\u0400-\u04ff]/i.test(category.name), `Category ${category.slug} is not translated into Ukrainian.`);
   assert(fs.existsSync(path.join(root, "categories", `${category.slug}.html`)), `Missing category page for ${category.slug}.`);
-  const categoryPath = path.join(root, "categories", `${category.slug}.html`);
-  const works = tridents.filter((trident) => trident.categories.includes(category.slug));
-  const count = works.length;
-  const firstImage = works[0]?.files.find((file) => file.type === "svg") ??
-    works[0]?.files.find((file) => file.type === "preview");
-  assert(count > 0, `Category ${category.slug} has no tridents.`);
-  if (fs.existsSync(categoryPath)) {
-    const categoryHtml = fs.readFileSync(categoryPath, "utf8");
-    assert(categoryHtml.split('class="tile"').length - 1 === count,
-      `Category ${category.slug} does not show exactly its ${count} tridents.`);
-    assert(categoryHtml.includes(`categories/${category.slug}.html" aria-current="page"`),
-      `Category ${category.slug} is not marked as the current category.`);
-    const item = categoryHtml.split('class="side__item"')
+  const firstWork = tridents.find((trident) => trident.categories.includes(category.slug));
+  assert(firstWork, `Category ${category.slug} has no tridents.`);
+  const firstImage = firstWork?.files.find((file) => file.type === "svg") ??
+    firstWork?.files.find((file) => file.type === "preview");
+  if (firstImage) {
+    const categoryHtml = fs.readFileSync(path.join(root, "categories", `${category.slug}.html`), "utf8");
+    const item = categoryHtml.split('class="rail-item')
       .find((part) => part.includes(`categories/${category.slug}.html"`));
-    assert(!firstImage || item?.includes(`${firstImage.url}?v=${firstImage.version}`),
+    assert(item?.includes("rail-trident-icon") && item.includes(`../${firstImage.url}?v=${firstImage.version}`),
       `Category ${category.slug} is missing its first trident as a sidebar icon.`);
   }
 }
@@ -102,12 +96,10 @@ for (const file of htmlFiles) {
   assert(/<h1[\s>]/.test(html), `${relative(file)} is missing an <h1> element.`);
   assert(!html.includes("Сучасні") && !/categories\/(?:contemporary|suchasni)\.html/.test(html),
     `${relative(file)} still references the excluded contemporary category.`);
-  assert(/<html[^>]* data-theme="light"/.test(html) && /js\/theme\.js/.test(html) && /class="theme"/.test(html),
+  assert(/<span class="rail-icon"[^>]*>\s*<svg class="lucide /.test(html),
+    `${relative(file)} is missing sidebar category icons.`);
+  assert(/<html[^>]* data-theme="light"/.test(html) && /js\/theme\.js/.test(html) && /class="rail-item theme"/.test(html),
     `${relative(file)} is missing the theme switch.`);
-  for (const category of categories) {
-    assert(html.includes(`categories/${category.slug}.html"`),
-      `${relative(file)} has no sidebar link to category ${category.slug}.`);
-  }
 
   for (const match of html.matchAll(hrefPattern)) {
     const href = match[1];

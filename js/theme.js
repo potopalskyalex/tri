@@ -17,8 +17,9 @@
     var button = document.querySelector(".theme");
     if (!button) return;
     function label() {
-      button.setAttribute("aria-label",
-        root.dataset.theme === "dark" ? "Увімкнути світлу тему" : "Увімкнути темну тему");
+      var text = root.dataset.theme === "dark" ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+      button.setAttribute("aria-label", text);
+      button.dataset.tip = text;
     }
     label();
     button.addEventListener("click", function () {

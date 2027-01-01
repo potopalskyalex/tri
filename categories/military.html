@@ -3,75 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="view-transition" content="same-origin">
 <title>Військові · Тризуби</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=58d565b1">
-<script src="../js/theme.js?v=6cf036f0"></script>
+<link rel="stylesheet" href="../css/style.css?v=3798101c">
+<script src="../js/theme.js?v=1a350634"></script>
 </head>
 <body>
-<a class="skip" href="#content">До основного вмісту</a>
-<header class="bar">
-  <a class="bar__logo" href="https://bendband.net/" aria-label="bendband, на головну"><svg viewBox="0 0 1410 345" aria-hidden="true"><path fill-rule="evenodd" d="M651.334 162.336C651.334 36.5888 434.573 77.7216 364.514 104.222L390.938 165.698C407.766 159.406 561.493 117.792 561.493 159.934C561.493 191.345 353.464 140.158 353.464 248.786C353.464 391.56 588.903 341.617 665.267 308.341L629.715 242.542C599.785 255.481 443.306 297.636 443.306 255.03C443.306 206.436 647.338 278.18 651.334 162.336Z"/><path fill-rule="evenodd" d="M0 0H91.283V125.903C123.695 108.341 154.058 88.9052 194 88.7091C260.642 88.3818 319.01 139.243 319.01 207.001C319.01 366.782 100.545 357.636 0 307.38V153.69V0ZM88.4003 251.667V175.783C125.398 138.798 227.727 135.95 227.727 205.08C227.727 272.072 132.615 277.999 88.4003 251.667Z"/><path fill-rule="evenodd" d="M1042.52 336.196H951.234V197.395C951.234 121.574 838.097 149.274 800.857 178.664V336.196H709.574V178.664V81.6477H800.857V126.837C825.308 101.691 851.69 76.8449 901.749 76.8449C995.594 76.8449 1042.52 115.908 1042.52 194.033V336.196Z"/><path fill-rule="evenodd" d="M1410.01 0H1318.73V125.903C1286.31 108.341 1255.95 88.9052 1216.01 88.7091C1149.37 88.3818 1091 139.243 1091 207.001C1091 366.782 1309.46 357.636 1410.01 307.38V153.69V0ZM1321.61 251.667V175.783C1284.61 138.798 1182.28 135.95 1182.28 205.08C1182.28 272.072 1277.4 277.999 1321.61 251.667Z"/></svg></a>
-  <nav id="menu" popover aria-label="Основне меню">
-    <a href="https://bendband.net/ruky/">Руки</a>
-    <a href="../index.html" aria-current="true">Тризуби</a>
-    <a href="https://wiki.bendband.net/">Вікі</a>
-    <a href="https://blox.bendband.net/">Blox</a>
-  </nav>
-  <button class="theme" type="button" aria-label="Змінити тему"><svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></svg><svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg></button>
-  <button class="bar__menu" type="button" popovertarget="menu">Меню</button>
-</header>
-<div class="layout">
-  <nav class="side" aria-label="Каталог">
-    <a class="side__item" href="../index.html" aria-label="Домашня">
-      <span class="side__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span><span class="side__name">Домашня</span><b></b>
+
+  <nav class="sidebar" aria-label="Каталог">
+
+    <a class="rail-item" href="../index.html" data-tip="Домашня сторінка" aria-label="Домашня сторінка">
+      <span class="rail-icon" aria-hidden="true"><svg class="lucide lucide-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span>
     </a>
-    <a class="side__item" href="../all.html" aria-label="Усі тризуби, 14">
-      <span class="side__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" /></svg></span><span class="side__name">Усі тризуби</span><b>14</b>
+
+    <a class="rail-item" href="../all.html" data-tip="Усі тризуби" aria-label="Усі тризуби">
+      <span class="rail-icon" aria-hidden="true"><svg class="lucide lucide-shapes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" /></svg></span>
     </a>
-    <hr>
-    <a class="side__item" href="../categories/charity.html" aria-label="Благодійні, 5">
-      <span class="side__icon" aria-hidden="true"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-02-svg-1.svg?v=5e533177');mask-image:url('../assets/tridents/trident-02-svg-1.svg?v=5e533177')"></span></span><span class="side__name">Благодійні</span><b>5</b>
+    <div class="rail-sep"></div>
+
+    <a class="rail-item" href="../categories/charity.html" data-tip="Благодійні" aria-label="Благодійні">
+      <span class="rail-icon" aria-hidden="true"><span class="rail-trident-icon artwork-mask" role="img" aria-label="Координаційний центр з розвитку сімейного виховання та догляду дітей" style="-webkit-mask-image:url('../assets/tridents/trident-02-svg-1.svg?v=5e533177');mask-image:url('../assets/tridents/trident-02-svg-1.svg?v=5e533177')"></span></span>
     </a>
-    <a class="side__item" href="../categories/state.html" aria-label="Державні, 3">
-      <span class="side__icon" aria-hidden="true"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-04-svg-1.svg?v=254baad0');mask-image:url('../assets/tridents/trident-04-svg-1.svg?v=254baad0')"></span></span><span class="side__name">Державні</span><b>3</b>
+    <a class="rail-item" href="../categories/state.html" data-tip="Державні" aria-label="Державні">
+      <span class="rail-icon" aria-hidden="true"><span class="rail-trident-icon artwork-mask" role="img" aria-label="Державна судова адміністрація України" style="-webkit-mask-image:url('../assets/tridents/trident-04-svg-1.svg?v=254baad0');mask-image:url('../assets/tridents/trident-04-svg-1.svg?v=254baad0')"></span></span>
     </a>
-    <a class="side__item" href="../categories/military.html" aria-current="page" aria-label="Військові, 5">
-      <span class="side__icon" aria-hidden="true"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc');mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc')"></span></span><span class="side__name">Військові</span><b>5</b>
+    <a class="rail-item active" href="../categories/military.html" data-tip="Військові" aria-label="Військові">
+      <span class="rail-icon" aria-hidden="true"><span class="rail-trident-icon artwork-mask" role="img" aria-label="Rarog Tactical Gear" style="-webkit-mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc');mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc')"></span></span>
     </a>
-    <a class="side__item" href="../categories/artistic.html" aria-label="Мистецькі, 2">
-      <span class="side__icon" aria-hidden="true"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-06-svg-1.svg?v=d6d45906');mask-image:url('../assets/tridents/trident-06-svg-1.svg?v=d6d45906')"></span></span><span class="side__name">Мистецькі</span><b>2</b>
+    <a class="rail-item" href="../categories/artistic.html" data-tip="Мистецькі" aria-label="Мистецькі">
+      <span class="rail-icon" aria-hidden="true"><span class="rail-trident-icon artwork-mask" role="img" aria-label="Логотип ініціативи «Всесвітній день вишиванки»" style="-webkit-mask-image:url('../assets/tridents/trident-06-svg-1.svg?v=d6d45906');mask-image:url('../assets/tridents/trident-06-svg-1.svg?v=d6d45906')"></span></span>
     </a>
-    <a class="side__item" href="../categories/regional.html" aria-label="Регіональні, 2">
-      <span class="side__icon" aria-hidden="true"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-11-svg-1.svg?v=e52f301f');mask-image:url('../assets/tridents/trident-11-svg-1.svg?v=e52f301f')"></span></span><span class="side__name">Регіональні</span><b>2</b>
+    <a class="rail-item" href="../categories/regional.html" data-tip="Регіональні" aria-label="Регіональні">
+      <span class="rail-icon" aria-hidden="true"><span class="rail-trident-icon artwork-mask" role="img" aria-label="Логотип БО Благодійний фонд «Згуртовані»" style="-webkit-mask-image:url('../assets/tridents/trident-11-svg-1.svg?v=e52f301f');mask-image:url('../assets/tridents/trident-11-svg-1.svg?v=e52f301f')"></span></span>
     </a>
-    <a class="side__item" href="../categories/mizhnarodni.html" aria-label="Міжнародні, 1">
-      <span class="side__icon" aria-hidden="true"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-15-svg-1.svg?v=b5746a0e');mask-image:url('../assets/tridents/trident-15-svg-1.svg?v=b5746a0e')"></span></span><span class="side__name">Міжнародні</span><b>1</b>
+    <a class="rail-item" href="../categories/mizhnarodni.html" data-tip="Міжнародні" aria-label="Міжнародні">
+      <span class="rail-icon" aria-hidden="true"><span class="rail-trident-icon artwork-mask" role="img" aria-label="Логотип Світового Конґресу Українців" style="-webkit-mask-image:url('../assets/tridents/trident-15-svg-1.svg?v=b5746a0e');mask-image:url('../assets/tridents/trident-15-svg-1.svg?v=b5746a0e')"></span></span>
     </a>
   </nav>
-<main class="listing" id="content">
-  <div class="top"><h1>Військові</h1><p>5 тризубів у відкритій колекції майстерні bendband.</p></div>
-  <ul class="grid">
-      <li><a class="tile" href="../tridents/trident-05.html" aria-label="Rarog Tactical Gear" title="Rarog Tactical Gear">
-        <span class="tile__art"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc');mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc')"></span></span>
-      </a></li>
-      <li><a class="tile" href="../tridents/trident-07.html" aria-label="Емблема 4-ї бригади оперативного призначення «Рубіж»" title="Емблема 4-ї бригади оперативного призначення «Рубіж»">
-        <span class="tile__art"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-07-svg-1.svg?v=19ca2853');mask-image:url('../assets/tridents/trident-07-svg-1.svg?v=19ca2853')"></span></span>
-      </a></li>
-      <li><a class="tile" href="../tridents/trident-09.html" aria-label="Логотип українсько-данського проєкту “Voices of Defenders”" title="Логотип українсько-данського проєкту “Voices of Defenders”">
-        <span class="tile__art"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-09-svg-1.svg?v=6256be10');mask-image:url('../assets/tridents/trident-09-svg-1.svg?v=6256be10')"></span></span>
-      </a></li>
-      <li><a class="tile" href="../tridents/trident-10.html" aria-label="Беретний знак Військово-Морських Сил ЗСУ" title="Беретний знак Військово-Морських Сил ЗСУ">
-        <span class="tile__art"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-10-svg-1.svg?v=eef1a581');mask-image:url('../assets/tridents/trident-10-svg-1.svg?v=eef1a581')"></span></span>
-      </a></li>
-      <li><a class="tile" href="../tridents/trident-12.html" aria-label="Перший добровольчий мобільний шпиталь" title="Перший добровольчий мобільний шпиталь">
-        <span class="tile__art"><span class="artwork artwork--mask" aria-hidden="true" style="-webkit-mask-image:url('../assets/tridents/trident-12-svg-1.svg?v=3489527c');mask-image:url('../assets/tridents/trident-12-svg-1.svg?v=3489527c')"></span></span>
-      </a></li>
-  </ul>
-</main>
-</div>
+  <button class="rail-item theme" type="button" data-tip="Змінити тему" aria-label="Змінити тему"><svg class="lucide theme__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg><svg class="lucide theme__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg></button>
+<main class="main listing-main">
+    <header class="hero hero-compact">
+      <p class="eyebrow">Каталог · 5 шт.</p>
+      <h1 class="title">Військові</h1>
+      <p class="lede">Тризуби категорії «Військові»</p>
+    </header>
+    <section class="grid trident-icon-grid" aria-label="Військові">
+
+        <a class="card" href="../tridents/trident-05.html">
+          <span class="card-roundel"><span class="card-artwork artwork-mask" role="img" aria-label="Rarog Tactical Gear" style="-webkit-mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc');mask-image:url('../assets/tridents/trident-05-svg-1.svg?v=19d586cc')"></span></span>
+          <span class="card-name">Rarog Tactical Gear</span>
+        </a>
+
+        <a class="card" href="../tridents/trident-07.html">
+          <span class="card-roundel"><span class="card-artwork artwork-mask" role="img" aria-label="Емблема 4-ї бригади оперативного призначення «Рубіж»" style="-webkit-mask-image:url('../assets/tridents/trident-07-svg-1.svg?v=19ca2853');mask-image:url('../assets/tridents/trident-07-svg-1.svg?v=19ca2853')"></span></span>
+          <span class="card-name">Емблема 4-ї бригади оперативного призначення «Рубіж»</span>
+        </a>
+
+        <a class="card" href="../tridents/trident-09.html">
+          <span class="card-roundel"><span class="card-artwork artwork-mask" role="img" aria-label="Логотип українсько-данського проєкту “Voices of Defenders”" style="-webkit-mask-image:url('../assets/tridents/trident-09-svg-1.svg?v=6256be10');mask-image:url('../assets/tridents/trident-09-svg-1.svg?v=6256be10')"></span></span>
+          <span class="card-name">Логотип українсько-данського проєкту “Voices of Defenders”</span>
+        </a>
+
+        <a class="card" href="../tridents/trident-10.html">
+          <span class="card-roundel"><span class="card-artwork artwork-mask" role="img" aria-label="Беретний знак Військово-Морських Сил ЗСУ" style="-webkit-mask-image:url('../assets/tridents/trident-10-svg-1.svg?v=eef1a581');mask-image:url('../assets/tridents/trident-10-svg-1.svg?v=eef1a581')"></span></span>
+          <span class="card-name">Беретний знак Військово-Морських Сил ЗСУ</span>
+        </a>
+
+        <a class="card" href="../tridents/trident-12.html">
+          <span class="card-roundel"><span class="card-artwork artwork-mask" role="img" aria-label="Перший добровольчий мобільний шпиталь" style="-webkit-mask-image:url('../assets/tridents/trident-12-svg-1.svg?v=3489527c');mask-image:url('../assets/tridents/trident-12-svg-1.svg?v=3489527c')"></span></span>
+          <span class="card-name">Перший добровольчий мобільний шпиталь</span>
+        </a>
+    </section>
+  </main>
 <script src="../js/main.js?v=0b7f1363" defer></script>
 </body>
 </html>

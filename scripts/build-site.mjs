@@ -29,14 +29,16 @@ const categoryNames = {
   rehionalni: "Регіональні",
   state: "Державні",
 };
-const logo = `<svg viewBox="0 0 1410 345" aria-hidden="true"><path fill-rule="evenodd" d="M651.334 162.336C651.334 36.5888 434.573 77.7216 364.514 104.222L390.938 165.698C407.766 159.406 561.493 117.792 561.493 159.934C561.493 191.345 353.464 140.158 353.464 248.786C353.464 391.56 588.903 341.617 665.267 308.341L629.715 242.542C599.785 255.481 443.306 297.636 443.306 255.03C443.306 206.436 647.338 278.18 651.334 162.336Z"/><path fill-rule="evenodd" d="M0 0H91.283V125.903C123.695 108.341 154.058 88.9052 194 88.7091C260.642 88.3818 319.01 139.243 319.01 207.001C319.01 366.782 100.545 357.636 0 307.38V153.69V0ZM88.4003 251.667V175.783C125.398 138.798 227.727 135.95 227.727 205.08C227.727 272.072 132.615 277.999 88.4003 251.667Z"/><path fill-rule="evenodd" d="M1042.52 336.196H951.234V197.395C951.234 121.574 838.097 149.274 800.857 178.664V336.196H709.574V178.664V81.6477H800.857V126.837C825.308 101.691 851.69 76.8449 901.749 76.8449C995.594 76.8449 1042.52 115.908 1042.52 194.033V336.196Z"/><path fill-rule="evenodd" d="M1410.01 0H1318.73V125.903C1286.31 108.341 1255.95 88.9052 1216.01 88.7091C1149.37 88.3818 1091 139.243 1091 207.001C1091 366.782 1309.46 357.636 1410.01 307.38V153.69V0ZM1321.61 251.667V175.783C1284.61 138.798 1182.28 135.95 1182.28 205.08C1182.28 272.072 1277.4 277.999 1321.61 251.667Z"/></svg>`;
-const icons = {
-  sun: `<svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></svg>`,
-  moon: `<svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg>`,
-  home: `<svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>`,
-  all: `<svg viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" /></svg>`,
-  previous: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>`,
-  next: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>`,
+const navIcons = {
+  sun: `<svg class="lucide theme__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>`,
+  moon: `<svg class="lucide theme__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z" /></svg>`,
+  home: `<svg class="lucide lucide-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>`,
+  all: `<svg class="lucide lucide-shapes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" /></svg>`,
+  goverment: `<svg class="lucide lucide-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7" /><path d="M4 10h16" /><path d="M5 10v9" /><path d="M9 10v9" /><path d="M15 10v9" /><path d="M19 10v9" /><path d="M3 22h18" /></svg>`,
+  government: `<svg class="lucide lucide-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7" /><path d="M4 10h16" /><path d="M5 10v9" /><path d="M9 10v9" /><path d="M15 10v9" /><path d="M19 10v9" /><path d="M3 22h18" /></svg>`,
+  military: `<svg class="lucide lucide-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>`,
+  artistic: `<svg class="lucide lucide-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg>`,
+  tag: `<svg class="lucide lucide-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.59 11l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.59Z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg>`,
 };
 
 function escapeHtml(value) {
@@ -167,67 +169,57 @@ async function downloadFile(work, file, index) {
 
 // One-colour artwork is drawn as a CSS mask, so it takes the colour of the current theme.
 // The SVG stays a separate file: markup from the API is never inlined into a page.
-function renderArtwork(work, base, { decorative = false } = {}) {
+function renderImage(work, base, className) {
   const file = work.files.find((entry) => entry.type === "svg") ??
     work.files.find((entry) => entry.type === "preview");
-  if (!file) return '<span class="artwork artwork--empty" aria-hidden="true">Т</span>';
-  const src = escapeHtml(`${base}${file.url}?v=${file.version}`);
-  const title = escapeHtml(work.translations.uk.title);
+  if (!file) return `<span class="${className} artwork-placeholder" aria-hidden="true">Т</span>`;
+  const src = `${base}${file.url}?v=${file.version}`;
   if (file.singleColor) {
-    const label = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${title}"`;
-    return `<span class="artwork artwork--mask" ${label} style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"></span>`;
+    const url = escapeHtml(src);
+    return `<span class="${className} artwork-mask" role="img" aria-label="${escapeHtml(work.translations.uk.title)}" style="-webkit-mask-image:url('${url}');mask-image:url('${url}')"></span>`;
   }
-  return `<img class="artwork" src="${src}" alt="${decorative ? "" : title}">`;
+  return `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(work.translations.uk.title)}" loading="lazy">`;
 }
 
 function renderCard(work, base) {
-  const title = escapeHtml(work.translations.uk.title);
   return `
-      <li><a class="tile" href="${base}tridents/${escapeHtml(work.slug)}.html" aria-label="${title}" title="${title}">
-        <span class="tile__art">${renderArtwork(work, base, { decorative: true })}</span>
-      </a></li>`;
+        <a class="card" href="${base}tridents/${escapeHtml(work.slug)}.html">
+          <span class="card-roundel">${renderImage(work, base, "card-artwork")}</span>
+          <span class="card-name">${escapeHtml(work.translations.uk.title)}</span>
+        </a>`;
 }
 
-function renderHeader(base) {
-  return `<header class="bar">
-  <a class="bar__logo" href="https://bendband.net/" aria-label="bendband, на головну">${logo}</a>
-  <nav id="menu" popover aria-label="Основне меню">
-    <a href="https://bendband.net/ruky/">Руки</a>
-    <a href="${base}index.html" aria-current="true">Тризуби</a>
-    <a href="https://wiki.bendband.net/">Вікі</a>
-    <a href="https://blox.bendband.net/">Blox</a>
-  </nav>
-  <button class="theme" type="button" aria-label="Змінити тему">${icons.sun}${icons.moon}</button>
-  <button class="bar__menu" type="button" popovertarget="menu">Меню</button>
-</header>`;
-}
-
-// The first trident of each category is its icon.
-function renderSidebar({ base, active, categories, total }) {
-  const item = (key, href, name, icon, count = "") => `
-    <a class="side__item" href="${href}"${active === key ? ' aria-current="page"' : ""} aria-label="${escapeHtml(name)}${count && `, ${count}`}">
-      <span class="side__icon" aria-hidden="true">${icon}</span><span class="side__name">${escapeHtml(name)}</span><b>${count}</b>
+function renderSidebar({ base, active, categories }) {
+  const item = (key, href, label, icon) => `
+    <a class="rail-item${active === key ? " active" : ""}" href="${href}" data-tip="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
+      <span class="rail-icon" aria-hidden="true">${icon}</span>
     </a>`;
-  return `<nav class="side" aria-label="Каталог">${
-    item("home", `${base}index.html`, "Домашня", icons.home)}${
-    item("all", `${base}all.html`, "Усі тризуби", icons.all, total)}
-    <hr>${
-    categories.map((category) => item(
+  const categoryIcon = (category) => {
+    if (!category.firstWork) throw new Error(`Category ${category.slug} has no trident artwork.`);
+    return renderImage(category.firstWork, base, "rail-trident-icon");
+  };
+  return `
+  <nav class="sidebar" aria-label="Каталог">
+    ${item("home", `${base}index.html`, "Домашня сторінка", navIcons.home)}
+    ${item("all", `${base}all.html`, "Усі тризуби", navIcons.all)}
+    <div class="rail-sep"></div>
+    ${categories.map((category) => item(
       `category:${category.slug}`,
       `${base}categories/${category.slug}.html`,
       category.name,
-      renderArtwork(category.firstWork, base, { decorative: true }),
-      category.count,
+      categoryIcon(category),
     )).join("")}
-  </nav>`;
+  </nav>
+  <button class="rail-item theme" type="button" data-tip="Змінити тему" aria-label="Змінити тему">${navIcons.sun}${navIcons.moon}</button>`;
 }
 
-function renderLayout({ title, base, active = "", categories, total, content }) {
+function renderLayout({ title, base, active, categories, content }) {
   return `<!doctype html>
 <html lang="uk" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="view-transition" content="same-origin">
 <title>${escapeHtml(title)} · Тризуби</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,12 +228,8 @@ function renderLayout({ title, base, active = "", categories, total, content }) 
 <script src="${base}js/theme.js?v=${staticVersions.theme}"></script>
 </head>
 <body>
-<a class="skip" href="#content">До основного вмісту</a>
-${renderHeader(base)}
-<div class="layout">
-  ${renderSidebar({ base, active, categories, total })}
+${renderSidebar({ base, active, categories })}
 ${content}
-</div>
 <script src="${base}js/main.js?v=${staticVersions.js}" defer></script>
 </body>
 </html>
@@ -249,76 +237,77 @@ ${content}
 }
 
 function renderHome(works, categories) {
-  const mark = works[0]
-    ? renderArtwork(works[0], "")
-    : '<span class="artwork artwork--empty" aria-hidden="true">Т</span>';
+  const firstWork = works[0];
+  const mark = firstWork
+    ? renderImage(firstWork, "", "home-artwork")
+    : '<span class="home-artwork artwork-placeholder" aria-hidden="true">Т</span>';
   return renderLayout({
     title: "Домашня",
     base: "",
     active: "home",
     categories,
-    total: works.length,
-    content: `<main class="home" id="content">
-  <div class="home__text">
-    <h1>Тризуби</h1>
-    <p>Відкрита колекція знаків майстерні bendband.</p>
-    <a class="btn" href="all.html">Переглянути ${tridentCount(works.length)}</a>
-  </div>
-  <div class="panel">${mark}</div>
-</main>`,
+    content: `<main class="main home-main">
+    <header class="hero home-hero">
+      <span class="home-mark">${mark}</span>
+      <p class="eyebrow">Домашня сторінка</p>
+      <h1 class="title">Тризуби</h1>
+      <p class="lede">Опублікований каталог робіт з API bendband.</p>
+      <a class="home-link" href="all.html">Переглянути ${tridentCount(works.length)} →</a>
+    </header>
+  </main>`,
   });
 }
 
-function renderListing({ title, description, works, categories, total, active, base }) {
-  const cards = works.map((work) => renderCard(work, base)).join("");
+function renderListing({ title, description, works, categories, active, base, compact }) {
+  const cards = works.map((work) => renderCard(work, base)).join("\n");
   return renderLayout({
     title,
     base,
     active,
     categories,
-    total,
-    content: `<main class="listing" id="content">
-  <div class="top"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div>
-  <ul class="grid">${cards}
-  </ul>
-</main>`,
+    content: `<main class="main listing-main">
+    <header class="hero${compact ? " hero-compact" : ""}">
+      <p class="eyebrow">Каталог · ${works.length} шт.</p>
+      <h1 class="title">${escapeHtml(title)}</h1>
+      <p class="lede">${escapeHtml(description)}</p>
+    </header>
+    <section class="grid trident-icon-grid" aria-label="${escapeHtml(title)}">
+      ${cards || '<p class="lede">Поки що опублікованих тризубів немає.</p>'}
+    </section>
+  </main>`,
   });
 }
 
 function renderDetail(work, index, works, categories) {
   const previous = works[(index - 1 + works.length) % works.length];
   const next = works[(index + 1) % works.length];
-  const credit = (role, name) => `
-      <div><dt>${escapeHtml(role)}</dt><dd>${escapeHtml(name)}</dd></div>`;
-  const credits = [
-    hasName(work.authorDisplay) ? credit("Автор роботи", work.authorDisplay) : "",
-    ...work.credits.filter((entry) => hasName(entry.displayName))
-      .map((entry) => credit(entry.role, entry.displayName)),
-  ].join("");
-  const description = work.translations.uk.description?.trim()
-    ? `
-    <p class="detail__about">${escapeHtml(work.translations.uk.description)}</p>`
+  const credits = work.credits.filter((credit) => hasName(credit.displayName)).map((credit) => `
+          <div class="role">
+            <span class="role-label">${escapeHtml(credit.role)}</span>
+            <span class="role-name">${escapeHtml(credit.displayName)}</span>
+          </div>`).join("");
+  const author = hasName(work.authorDisplay)
+    ? `<div class="role"><span class="role-label">Автор роботи</span><span class="role-name">${escapeHtml(work.authorDisplay)}</span></div>`
     : "";
-  const previousUrl = `../tridents/${escapeHtml(previous.slug)}.html`;
-  const nextUrl = `../tridents/${escapeHtml(next.slug)}.html`;
+  const description = work.translations.uk.description?.trim()
+    ? `<p class="work-description">${escapeHtml(work.translations.uk.description)}</p>`
+    : "";
 
   return renderLayout({
     title: work.translations.uk.title,
     base: "../",
+    active: "",
     categories,
-    total: works.length,
-    content: `<main class="detail" id="content" data-prev="${previousUrl}" data-next="${nextUrl}">
-  <div class="panel">${renderArtwork(work, "../")}</div>
-  <article class="detail__text">
-    <h1>${escapeHtml(work.translations.uk.title)}</h1>${description}
-    ${credits ? `<dl class="credits">${credits}
-    </dl>` : ""}
-    <nav class="steps" aria-label="Сусідні тризуби">
-      <a href="${previousUrl}" aria-label="Попередній тризуб">${icons.previous}</a>
-      <a href="${nextUrl}" aria-label="Наступний тризуб">${icons.next}</a>
-    </nav>
-  </article>
-</main>`,
+    content: `<main class="main detail" data-prev="../tridents/${escapeHtml(previous.slug)}.html" data-next="../tridents/${escapeHtml(next.slug)}.html">
+    <a class="nav-arrow nav-prev" href="../tridents/${escapeHtml(previous.slug)}.html" aria-label="Попередній тризуб"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></a>
+    <a class="nav-arrow nav-next" href="../tridents/${escapeHtml(next.slug)}.html" aria-label="Наступний тризуб"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a>
+    <article class="detail-card">
+      <span class="detail-roundel">${renderImage(work, "../", "detail-artwork")}</span>
+      <h1 class="title">${escapeHtml(work.translations.uk.title)}</h1>
+      ${description}
+      <div class="roles">${author}${credits}</div>
+    </article>
+  </main>`,
   });
 }
 
@@ -377,19 +366,17 @@ async function main() {
   }
   const categories = [...categoryMap.values()];
   for (const category of categories) {
-    const categoryWorks = works.filter((work) => work.categories.includes(category.slug));
-    category.firstWork = categoryWorks[0];
-    category.count = categoryWorks.length;
+    category.firstWork = works.find((work) => work.categories.includes(category.slug));
   }
 
   const allPage = renderListing({
     title: "Усі тризуби",
-    description: "Відкрита колекція знаків майстерні bendband.",
+    description: "Опубліковані роботи з каталогу bendband.",
     works,
     categories,
-    total: works.length,
     active: "all",
     base: "",
+    compact: false,
   });
   const detailPages = new Map(works.map((work, index) => [
     `${work.slug}.html`,
@@ -399,12 +386,12 @@ async function main() {
     const taggedWorks = works.filter((work) => work.categories.includes(category.slug));
     return [`${category.slug}.html`, renderListing({
       title: category.name,
-      description: `${tridentCount(taggedWorks.length)} у відкритій колекції майстерні bendband.`,
+      description: category.desc,
       works: taggedWorks,
       categories,
-      total: works.length,
       active: `category:${category.slug}`,
       base: "../",
+      compact: true,
     })];
   }));
 
