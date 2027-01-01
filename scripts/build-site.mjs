@@ -181,10 +181,10 @@ function renderArtwork(work, base, { decorative = false } = {}) {
 }
 
 function renderCard(work, base) {
+  const title = escapeHtml(work.translations.uk.title);
   return `
-      <li><a class="tile" href="${base}tridents/${escapeHtml(work.slug)}.html">
+      <li><a class="tile" href="${base}tridents/${escapeHtml(work.slug)}.html" aria-label="${title}" title="${title}">
         <span class="tile__art">${renderArtwork(work, base, { decorative: true })}</span>
-        <span>${escapeHtml(work.translations.uk.title)}</span>
       </a></li>`;
 }
 
