@@ -111,6 +111,14 @@ for (const file of htmlFiles) {
   }
 }
 
+const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+assert(/js\/story\.js/.test(home) && fs.existsSync(path.join(root, "js", "story.js")), "Start page is missing its story script.");
+for (const trident of tridents) {
+  const svg = trident.files.find((file) => file.type === "svg");
+  if (svg) assert(home.includes(`${svg.url}?v=${svg.version}`), `Start page is missing ${trident.slug}.`);
+}
+assert(home.includes(`<b>${tridents.length}</b>`), "Start page shows a wrong number of tridents.");
+
 const rootPageCount = 2;
 const expectedHtmlCount = tridents.length + categories.length + rootPageCount;
 assert(htmlFiles.length === expectedHtmlCount, `Expected ${expectedHtmlCount} HTML files, found ${htmlFiles.length}.`);

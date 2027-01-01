@@ -9,7 +9,10 @@ const apiUrl = "https://api.bendband.net/api/v1/works?type=trident";
 const apiOrigin = new URL(apiUrl).origin;
 const maxFileSize = 10 * 1024 * 1024;
 const generatedAssets = new Set();
-const staticVersions = { css: "", js: "", theme: "" };
+const staticVersions = { css: "", js: "", theme: "", story: "" };
+const applicationFormUrl = "https://forms.gle/ZnUj7rQsCii3wPNa9";
+// The start page shows these signs first; the rest of the catalog follows by itself.
+const storySigns = ["trident-11", "trident-12", "trident-14", "trident-06", "trident-10", "trident-15"];
 const excludedCategorySlugs = new Set(["contemporary", "suchasni"]);
 const categoryNames = {
   artistic: "Мистецькі",
@@ -213,7 +216,7 @@ function renderSidebar({ base, active, categories }) {
   <button class="rail-item theme" type="button" data-tip="Змінити тему" aria-label="Змінити тему">${navIcons.sun}${navIcons.moon}</button>`;
 }
 
-function renderLayout({ title, base, active, categories, content }) {
+function renderLayout({ title, base, active, categories, content, scripts = "" }) {
   return `<!doctype html>
 <html lang="uk" data-theme="light">
 <head>
@@ -230,31 +233,46 @@ function renderLayout({ title, base, active, categories, content }) {
 <body>
 ${renderSidebar({ base, active, categories })}
 ${content}
-<script src="${base}js/main.js?v=${staticVersions.js}" defer></script>
+<script src="${base}js/main.js?v=${staticVersions.js}" defer></script>${scripts}
 </body>
 </html>
 `.replace(/[ \t]+$/gm, "");
 }
 
 function renderHome(works, categories) {
-  const firstWork = works[0];
-  const mark = firstWork
-    ? renderImage(firstWork, "", "home-artwork")
-    : '<span class="home-artwork artwork-placeholder" aria-hidden="true">Т</span>';
+  const count = tridentCount(works.length);
+  const place = (work) => (storySigns.indexOf(work.slug) + 1) || storySigns.length + 1;
+  const signs = [...works].sort((a, b) => place(a) - place(b))
+    .map((work) => work.files.find((file) => file.type === "svg"))
+    .filter(Boolean)
+    .map((file) => `${file.url}?v=${file.version}`);
   return renderLayout({
     title: "Домашня",
     base: "",
     active: "home",
     categories,
-    content: `<main class="main home-main">
-    <header class="hero home-hero">
-      <span class="home-mark">${mark}</span>
-      <p class="eyebrow">Домашня сторінка</p>
-      <h1 class="title">Тризуби</h1>
-      <p class="lede">Опублікований каталог робіт з API bendband.</p>
-      <a class="home-link" href="all.html">Переглянути ${tridentCount(works.length)} →</a>
-    </header>
-  </main>`,
+    scripts: `\n<script src="js/story.js?v=${staticVersions.story}" defer></script>`,
+    content: `<main>
+  <section class="path" aria-label="Шлях знака">
+    <div class="path__pin">
+      <div class="path__texts">
+        <article class="is-on"><h1 class="title">Тризуби</h1><p>Як малюнок, повз який усі проходять, стає частиною відкритої колекції.</p>
+          <div class="acts"><a class="go" href="all.html">Переглянути ${count}</a><button class="play" type="button" aria-label="Зупинити анімацію"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 4.5v15l12-7.5z"/></svg></button></div></article>
+        <article><h2>Інфоскаути шукають</h2><p>Вивіски, реклама, мурали, щось на вулиці або в стрічці. Побачив знак – сфоткав, зберіг джерело, кинув у спільну базу.</p></article>
+        <article><h2>Датамайнери копають</h2><p>Де стоїть, звідки взявся, коли зʼявився. Трохи детективної роботи, трохи фактчеку – і в тризуба вже є коротка історія.</p></article>
+        <article><h2>Ілюстратори відмальовують</h2><p>З фото дістаємо форму: чистимо шум, ловимо контур, точно збираємо пропорції, вигини й дрібні особливості знака.</p></article>
+        <article><h2>Програмісти збирають</h2><p>Знак оживає, і все збирається на сторінку.</p></article>
+        <article><h2>Колекція працює</h2><p>Люди шукають знаки, порівнюють стилі й бачать, як одна знахідка стає частиною великої колекції.</p><p class="count"><b>${works.length}</b> ${count.replace(/^\d+ /, "")} уже тут</p></article>
+      </div>
+      <canvas class="film" role="img" aria-label="Тризуби з каталогу: один знак перетікає в інший" data-signs="${escapeHtml(JSON.stringify(signs))}"></canvas>
+    </div>
+  </section>
+  <section class="end">
+    <h2>Знайшов тризуб? Покажи.</h2>
+    <p>Залиш заявку як інфоскаут або подивися, що вже зібрали інші.</p>
+    <div class="acts"><a class="go" href="${applicationFormUrl}" target="_blank" rel="noopener">Додати знахідку</a><a class="more" href="all.html">Відкрити колекцію: ${count}</a></div>
+  </section>
+</main>`,
   });
 }
 
@@ -338,6 +356,7 @@ async function main() {
   staticVersions.css = await staticFileVersion("css/style.css");
   staticVersions.js = await staticFileVersion("js/main.js");
   staticVersions.theme = await staticFileVersion("js/theme.js");
+  staticVersions.story = await staticFileVersion("js/story.js");
 
   for (const work of works) {
     const localFiles = [];
