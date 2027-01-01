@@ -2,7 +2,7 @@
 :root {
   --font: 'Roboto Flex', system-ui, sans-serif;
   --radius: 18px;
-  --rail-w: 152px;
+  --rail-w: calc(var(--rail-item) + 20px);
   /* nine buttons must fit the window height */
   --rail-item: clamp(44px, calc((100vh - 150px) / 9.2), 88px);
   --rail-art: calc(var(--rail-item) * 0.74);
@@ -101,7 +101,7 @@ button { font-family: inherit; }
 }
 
 .rail-sep {
-  width: 56px;
+  width: 40px;
   height: 1px;
   background: var(--line);
   margin: 8px 0 10px;
