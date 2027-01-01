@@ -5,7 +5,7 @@
   "use strict";
   var root = document.documentElement, canvas = document.querySelector(".film"), ctx = canvas.getContext("2d"), toggle = document.querySelector(".play");
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches, HOLD = 1.6, FLOW = 1.5, M = 700, FIT = 880, SD = 600, PAD = 120;
-  var ink, S, ox, oy, dpr, cur = 0, next = -1, p = 0, wait = 0, last = 0, busy = false, auto = !still, step = 0, zoom = 0, marks = [], baked = {};
+  var SPLIT = 30, slow = 0, bg, ink, S, ox, oy, dpr, cur = 0, next = -1, p = 0, wait = 0, last = 0, busy = false, auto = !still, step = 0, zoom = 0, marks = [], baked = {};
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function unit(c) { c.setTransform(S * dpr, 0, 0, S * dpr, ox * dpr, oy * dpr); }
 
@@ -49,18 +49,31 @@
     if (!gl) return; prog = gl.createProgram();
     [[gl.VERTEX_SHADER, "#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}"], [gl.FRAGMENT_SHADER, `#version 300 es
 precision highp float; precision highp sampler2D;
-uniform sampler2D fA,fB; uniform float T,px,H; uniform vec2 org; uniform vec3 ink; out vec4 o;
+uniform sampler2D fA,fB; uniform float T,px,H; uniform vec2 org; uniform vec3 ink,bg; uniform float K; out vec4 o;
 float sd(sampler2D f,vec2 p){vec2 q=clamp(p,vec2(-110.),vec2(1110.));return textureLod(f,(q+120.)/1240.,0.).r+length(p-q);}
 float ease(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
+float shape(vec2 p,float u,float m){
+ float R=72.*m,w=0.,d=0.;
+ if(R<.5) return mix(sd(fA,p),sd(fB,p),u);
+ for(int i=0;i<48;i++){float k=sqrt((float(i)+.5)/48.),a=float(i)*2.39996,g=exp(-2.*k*k);vec2 q=p+R*k*vec2(cos(a),sin(a));d+=g*mix(sd(fA,q),sd(fB,q),u);w+=g;}
+ return d/w-5.*m;
+}
+float cover(float d){return clamp(.5-d/max(fwidth(d),px*.25),0.,1.);}
 void main(){
- vec2 p=(vec2(gl_FragCoord.x,H-gl_FragCoord.y)-org)*px; float d=0.;
- float u=ease((T-.3*clamp(p.y/1000.,0.,1.))/1.2),m=4.*u*(1.-u),R=72.*m,w=0.;
-  if(R<.5) d=mix(sd(fA,p),sd(fB,p),u);
-  else { for(int i=0;i<48;i++){float k=sqrt((float(i)+.5)/48.),a=float(i)*2.39996,g=exp(-2.*k*k);vec2 q=p+R*k*vec2(cos(a),sin(a));d+=g*mix(sd(fA,q),sd(fB,q),u);w+=g;} d=d/w-5.*m; }
- float a=clamp(.5-d/max(fwidth(d),px*.25),0.,1.); o=vec4(ink*a,a);
+ vec2 p=(vec2(gl_FragCoord.x,H-gl_FragCoord.y)-org)*px;
+ float u=ease((T-.3*clamp(p.y/1000.,0.,1.))/1.2),m=4.*u*(1.-u);
+ // Аберація: канали розходяться від центру, як у лінзі. У спокої зсуву немає, знак чистий.
+ vec2 off=(p-500.)/500.*K*m;
+ float d=shape(p,u,m),a=cover(d),L=length(off);
+ if(L<px*.5||abs(d)>L*2.+40.){o=vec4(ink*a,a);return;}
+ float dr=shape(p-off,u,m),db=shape(p+off,u,m);
+ // Край кожного каналу тим мʼякший, чим далі він зсунувся, тому виходить спектр, а не смуги.
+ float soft=max(px,L*1.1),r=clamp(.5-dr/soft,0.,1.),b=clamp(.5-db/soft,0.,1.);
+ float g=clamp(.5-d/max(px,L*.55),0.,1.),A=max(r,max(g,b)); vec3 c=vec3(r,g,b);
+ o=vec4(clamp(bg*(A-c)+ink*c,0.,1.),A);
 }`]].forEach(function (e) { var s = gl.createShader(e[0]); gl.shaderSource(s, e[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); });
     gl.linkProgram(prog); gl.useProgram(prog); gl.bindVertexArray(gl.createVertexArray());
-    ["fA", "fB", "T", "px", "H", "org", "ink"].forEach(function (k) { loc[k] = gl.getUniformLocation(prog, k); });
+    ["fA", "fB", "T", "px", "H", "org", "ink", "bg", "K"].forEach(function (k) { loc[k] = gl.getUniformLocation(prog, k); });
   }
   function upload(m) { if (!gl) return; gl.activeTexture(gl.TEXTURE0); m.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, m.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, SD, SD, 0, gl.RED, gl.FLOAT, m.field); [[10241, 9729], [10240, 9729], [10242, 33071], [10243, 33071]].forEach(function (e) { gl.texParameteri(gl.TEXTURE_2D, e[0], e[1]); }); }
   function flow(p, a, b) {
@@ -68,7 +81,8 @@ void main(){
     if (glc.width !== canvas.width || glc.height !== canvas.height) { glc.width = canvas.width; glc.height = canvas.height; }
     gl.viewport(0, 0, glc.width, glc.height); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, marks[a].tex); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, marks[b].tex);
     gl.uniform1i(loc.fA, 0); gl.uniform1i(loc.fB, 1); gl.uniform1f(loc.T, p); gl.uniform1f(loc.px, 1 / (S * dpr)); gl.uniform1f(loc.H, glc.height); gl.uniform2f(loc.org, ox * dpr, oy * dpr);
-    gl.uniform3fv(loc.ink, [1, 3, 5].map(function (i) { return parseInt(ink.substr(i, 2), 16) / 255; })); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    [["ink", ink], ["bg", bg]].forEach(function (c) { gl.uniform3fv(loc[c[0]], [1, 3, 5].map(function (i) { return parseInt(c[1].substr(i, 2), 16) / 255; })); });
+    gl.uniform1f(loc.K, SPLIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(glc, 0, 0); ctx.restore();
   }
 
@@ -112,13 +126,14 @@ void main(){
     var open = atWall();
     if (still) zoom = open ? 1 : 0; else zoom = clamp(zoom + dt * (open ? 1 / 1.3 : -1 / 0.5));
     if (next < 0 && w !== cur && zoom === 0) { if (still) cur = w; else { next = w; p = 0; } }
+    if (next >= 0 && SPLIT) { slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 1); if (slow > 12) SPLIT = 0; } // повільний пристрій: лишаємо просте перетікання
     if (next >= 0) { p += dt * (step > 0 && w !== next ? 2.5 : 1); if (p >= FLOW) { cur = next; next = -1; p = 0; wait = 0; } } // гортають швидко: доганяємо
     else if (step === 0) wait += dt;
     draw(); if (next >= 0 || wanted() !== cur || (atWall() ? zoom < 1 : zoom > 0) || (step === 0 && auto)) requestAnimationFrame(tick); else busy = false;
   }
 
   /* ---------- Керування ---------- */
-  function theme() { ink = getComputedStyle(root).getPropertyValue("--ink").trim(); baked = {}; if (!busy) draw(); }
+  function theme() { ink = getComputedStyle(root).getPropertyValue("--ink").trim(); bg = getComputedStyle(root).getPropertyValue("--bg").trim(); baked = {}; if (!busy) draw(); }
   function resize() {
     var r = canvas.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
     S = Math.min(r.width, r.height) / 1000; ox = (r.width - 1000 * S) / 2; oy = (r.height - 1000 * S) / 2; baked = {}; if (!busy) draw();
@@ -127,7 +142,7 @@ void main(){
   toggle.addEventListener("click", function () { auto = !auto; still = false; wait = HOLD; label(); wake(); });
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", function () { resize(); onScroll(); });
   new MutationObserver(theme).observe(root, { attributeFilter: ["data-theme"] });
-  window.znak = { state: function () { return { step: step, zoom: zoom, cur: cur, next: next, busy: busy, marks: marks.length }; } }; // для перевірки
+  window.znak = { state: function () { return { split: SPLIT, step: step, zoom: zoom, cur: cur, next: next, busy: busy, marks: marks.length }; } }; // для перевірки
   try { glInit(); } catch (e) { gl = null; } // без шейдера знаки просто змінюють один одного
   label(); theme(); resize(); onScroll();
   JSON.parse(canvas.dataset.signs).reduce(function (chain, u) { // по одному, щоб перший знак зʼявився одразу
