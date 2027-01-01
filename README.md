@@ -4,7 +4,7 @@ Static Ukrainian trident catalog. The public site is made of plain HTML, CSS, JS
 
 ## Structure
 
-- `index.html` - full catalog page.
+- `index.html` - landing page; `all.html` - full catalog.
 - `categories/` - generated category pages.
 - `tridents/` - generated detail pages for each trident.
 - `data/` - canonical catalog and category data.
@@ -12,6 +12,16 @@ Static Ukrainian trident catalog. The public site is made of plain HTML, CSS, JS
 - `css/` - shared visual styles.
 - `js/` - shared page behavior.
 - `scripts/` - API-to-static-site generator and local quality checks.
+
+## Look and themes
+
+The site uses the shared bendband look: Roboto Flex and one palette, with a light
+theme (default) and a dark theme. All colours are variables at the top of
+`css/style.css`. `js/theme.js` keeps the visitor's choice in the `bb-theme` cookie
+for `.bendband.net`, so other bendband sites can read it.
+
+One-colour SVG artwork is drawn as a CSS mask and follows the theme. Artwork with
+several colours is shown as a normal image, with near-black parts recoloured.
 
 ## Regenerate from the API
 

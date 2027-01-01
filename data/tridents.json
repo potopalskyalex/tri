@@ -32,7 +32,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-02-svg-1.svg",
-        "version": "1e88c732"
+        "version": "5e533177",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -76,7 +77,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-04-svg-1.svg",
-        "version": "a2e62106"
+        "version": "254baad0",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -120,12 +122,14 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-05-svg-1.svg",
-        "version": "78070efb"
+        "version": "19d586cc",
+        "singleColor": true
       },
       {
         "type": "svg",
         "url": "assets/tridents/trident-05-svg-2.svg",
-        "version": "78070efb"
+        "version": "19d586cc",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -169,7 +173,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-06-svg-1.svg",
-        "version": "48dad63e"
+        "version": "d6d45906",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -213,7 +218,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-07-svg-1.svg",
-        "version": "83fef8b4"
+        "version": "19ca2853",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -257,7 +263,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-08-svg-1.svg",
-        "version": "d0c0b1a1"
+        "version": "5842fcc7",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -301,7 +308,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-09-svg-1.svg",
-        "version": "45a33027"
+        "version": "6256be10",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -349,7 +357,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-10-svg-1.svg",
-        "version": "6f288e8c"
+        "version": "eef1a581",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -395,7 +404,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-11-svg-1.svg",
-        "version": "10e2535e"
+        "version": "e52f301f",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -441,7 +451,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-12-svg-1.svg",
-        "version": "11c25fec"
+        "version": "3489527c",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -485,7 +496,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-13-svg-1.svg",
-        "version": "35aea4b2"
+        "version": "74124fb5",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -529,7 +541,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-14-svg-1.svg",
-        "version": "b82e75d6"
+        "version": "286ee9df",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -573,7 +586,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-15-svg-1.svg",
-        "version": "93e2b895"
+        "version": "b5746a0e",
+        "singleColor": true
       }
     ],
     "tags": [
@@ -617,7 +631,8 @@
       {
         "type": "svg",
         "url": "assets/tridents/trident-16-svg-1.svg",
-        "version": "65d0556e"
+        "version": "aecdc593",
+        "singleColor": true
       }
     ],
     "tags": [
