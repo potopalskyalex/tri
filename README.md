@@ -44,7 +44,8 @@ build after a trident is published to refresh the site.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` runs only when manually dispatched. It rebuilds
+`.github/workflows/deploy.yml` runs on every push to `main` and can also be
+dispatched manually. It rebuilds
 from the public API, validates the output, then syncs the static files to
 `tri.bendband.net` over SSH. The repository needs an Actions secret named
 `DEPLOY_SSH_KEY`; its public key must also be added to the Ukraine.com.ua account
