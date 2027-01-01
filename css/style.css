@@ -514,6 +514,10 @@ button { font-family: inherit; }
 
 .detail-roundel { filter: drop-shadow(0 28px 70px rgb(var(--tint) / 0.26)); }
 
+/* Перетікання в сусідній тризуб: полотно більше за знак, щоб аберація не обрізалась */
+.detail-roundel { position: relative; }
+.flip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+
 .detail .eyebrow {
   order: 2;
   margin: 0 0 8px;

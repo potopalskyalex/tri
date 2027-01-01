@@ -4,20 +4,18 @@
   var detail = document.querySelector(".detail");
   if (!detail) return;
 
-  var prevUrl = detail.getAttribute("data-prev");
-  var nextUrl = detail.getAttribute("data-next");
-
   function go(url) {
     if (!url || url === "#") return;
-    window.location.href = url;
+    if (window.flipTo) window.flipTo(url); // знак перетікає в наступний, див. flip.js
+    else window.location.href = url;
   }
 
   // Keyboard navigation
   window.addEventListener("keydown", function (e) {
     // Leave browser shortcuts such as Alt+Left (back) alone
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (e.key === "ArrowLeft") go(prevUrl);
-    if (e.key === "ArrowRight") go(nextUrl);
+    if (e.key === "ArrowLeft") go(detail.dataset.prev);
+    if (e.key === "ArrowRight") go(detail.dataset.next);
   });
 
   // Swipe navigation (touch)
@@ -47,9 +45,9 @@
       if (Math.abs(dx) < THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
 
       if (dx < 0) {
-        go(nextUrl); // swipe left -> next
+        go(detail.dataset.next); // swipe left -> next
       } else {
-        go(prevUrl); // swipe right -> prev
+        go(detail.dataset.prev); // swipe right -> prev
       }
     },
     { passive: true }

@@ -251,7 +251,7 @@ function renderHome(works, categories) {
     base: "",
     active: "home",
     categories,
-    scripts: `\n<script src="js/story.js?v=${staticVersions.story}" defer></script>`,
+    scripts: `\n<script src="js/morph.js?v=${staticVersions.morph}" defer></script>\n<script src="js/story.js?v=${staticVersions.story}" defer></script>`,
     content: `<main>
   <section class="path" aria-label="Шлях знака">
     <div class="path__pin">
@@ -316,6 +316,7 @@ function renderDetail(work, index, works, categories) {
     base: "../",
     active: "",
     categories,
+    scripts: `\n<script src="../js/morph.js?v=${staticVersions.morph}" defer></script>\n<script src="../js/flip.js?v=${staticVersions.flip}" defer></script>`,
     content: `<main class="main detail" data-prev="../tridents/${escapeHtml(previous.slug)}.html" data-next="../tridents/${escapeHtml(next.slug)}.html">
     <a class="nav-arrow nav-prev" href="../tridents/${escapeHtml(previous.slug)}.html" aria-label="Попередній тризуб"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></a>
     <a class="nav-arrow nav-next" href="../tridents/${escapeHtml(next.slug)}.html" aria-label="Наступний тризуб"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a>
@@ -357,6 +358,8 @@ async function main() {
   staticVersions.js = await staticFileVersion("js/main.js");
   staticVersions.theme = await staticFileVersion("js/theme.js");
   staticVersions.story = await staticFileVersion("js/story.js");
+  staticVersions.morph = await staticFileVersion("js/morph.js");
+  staticVersions.flip = await staticFileVersion("js/flip.js");
 
   for (const work of works) {
     const localFiles = [];

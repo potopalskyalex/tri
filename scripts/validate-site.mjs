@@ -55,6 +55,7 @@ for (const trident of tridents) {
   assert(fs.existsSync(detailPath), `Missing detail page for ${trident.slug}.`);
   if (fs.existsSync(detailPath)) {
     const detailHtml = fs.readFileSync(detailPath, "utf8");
+    assert(/js\/morph\.js/.test(detailHtml) && /js\/flip\.js/.test(detailHtml), `${trident.slug} is missing its transition scripts.`);
     assert(!/<p class="eyebrow">Тризуб ·/.test(detailHtml),
       `Detail page for ${trident.slug} still shows the internal trident slug.`);
     assert(!/<div class="chips">/.test(detailHtml),
